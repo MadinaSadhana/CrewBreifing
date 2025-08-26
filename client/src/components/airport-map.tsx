@@ -1,47 +1,77 @@
-import { MapPin, Plane, Car, Coffee, Wifi, ShieldCheck } from "lucide-react";
+import { MapPin, Plane, Coffee, ShoppingBag, Wifi, Car, Accessibility, ShieldCheck } from "lucide-react";
 
-interface MapArea {
+interface RoutePoint {
   id: string;
   name: string;
-  type: 'terminal' | 'gate' | 'service' | 'parking' | 'transport';
+  type: 'gate' | 'dining' | 'shopping' | 'restroom' | 'service' | 'current';
   x: number;
   y: number;
-  width: number;
-  height: number;
-  icon?: any;
-  description?: string;
+  icon: any;
+  details: string;
+}
+
+interface RoutePath {
+  from: string;
+  to: string;
+  distance: string;
 }
 
 export default function AirportMap() {
-  const mapAreas: MapArea[] = [
-    // Terminals
-    { id: 'terminal1', name: 'Terminal 1', type: 'terminal', x: 10, y: 20, width: 80, height: 15 },
-    { id: 'terminal2', name: 'Terminal 2', type: 'terminal', x: 10, y: 40, width: 80, height: 15 },
-    { id: 'terminal3', name: 'Terminal 3', type: 'terminal', x: 10, y: 60, width: 80, height: 15 },
+  const routePoints: RoutePoint[] = [
+    // Current location
+    { id: 'current', name: 'You Are Here', type: 'current', x: 50, y: 50, icon: MapPin, details: 'Terminal 2 Main Concourse' },
     
     // Gates
-    { id: 'gateA', name: 'Gates A1-A15', type: 'gate', x: 95, y: 22, width: 20, height: 11, icon: Plane, description: 'Domestic Gates' },
-    { id: 'gateB', name: 'Gates B1-B20', type: 'gate', x: 95, y: 42, width: 20, height: 11, icon: Plane, description: 'International Gates' },
-    { id: 'gateC', name: 'Gates C1-C12', type: 'gate', x: 95, y: 62, width: 20, height: 11, icon: Plane, description: 'Regional Gates' },
+    { id: 'gate-b8', name: 'Gate B8', type: 'gate', x: 120, y: 30, icon: Plane, details: 'Your Departure Gate - AA 1847' },
+    { id: 'gate-b10', name: 'Gate B10', type: 'gate', x: 130, y: 35, icon: Plane, details: '2 min walk' },
+    { id: 'gate-b6', name: 'Gate B6', type: 'gate', x: 110, y: 25, icon: Plane, details: '3 min walk' },
     
-    // Services
-    { id: 'security', name: 'Security Checkpoint', type: 'service', x: 125, y: 20, width: 25, height: 8, icon: ShieldCheck },
-    { id: 'food-court', name: 'Food Court', type: 'service', x: 125, y: 35, width: 25, height: 8, icon: Coffee },
-    { id: 'wifi-zone', name: 'WiFi Lounge', type: 'service', x: 125, y: 50, width: 25, height: 8, icon: Wifi },
+    // Dining
+    { id: 'starbucks', name: 'Starbucks', type: 'dining', x: 80, y: 35, icon: Coffee, details: 'Coffee & Pastries - 3 min walk' },
+    { id: 'food-court', name: 'Food Court', type: 'dining', x: 90, y: 65, icon: Coffee, details: 'Multiple Options - 4 min walk' },
+    { id: 'wolfgang-puck', name: 'Wolfgang Puck', type: 'dining', x: 70, y: 70, icon: Coffee, details: 'Restaurant - 5 min walk' },
     
-    // Parking & Transport
-    { id: 'parking', name: 'Short-term Parking', type: 'parking', x: 160, y: 20, width: 30, height: 15, icon: Car },
-    { id: 'transport', name: 'Ground Transport', type: 'transport', x: 160, y: 50, width: 30, height: 15, icon: Car },
+    // Shopping
+    { id: 'duty-free', name: 'Duty Free', type: 'shopping', x: 60, y: 40, icon: ShoppingBag, details: 'Tax-free Shopping - 2 min walk' },
+    { id: 'gift-shop', name: 'LAX Gift Shop', type: 'shopping', x: 100, y: 80, icon: ShoppingBag, details: 'Souvenirs - 6 min walk' },
+    
+    // Restrooms & Services
+    { id: 'restroom-1', name: 'Restrooms', type: 'restroom', x: 40, y: 45, icon: Accessibility, details: 'Near Security - 1 min walk' },
+    { id: 'restroom-2', name: 'Restrooms', type: 'restroom', x: 110, y: 55, icon: Accessibility, details: 'Near Gates - 4 min walk' },
+    { id: 'wifi-lounge', name: 'WiFi Lounge', type: 'service', x: 85, y: 50, icon: Wifi, details: 'Free WiFi & Charging - 3 min walk' },
+    { id: 'security', name: 'Security Exit', type: 'service', x: 30, y: 50, icon: ShieldCheck, details: 'Exit Security - 2 min walk' },
+    { id: 'ground-transport', name: 'Ground Transport', type: 'service', x: 20, y: 70, icon: Car, details: 'Taxis & Rideshare - 8 min walk' },
   ];
 
-  const getAreaColor = (type: string) => {
+  const routePaths: RoutePath[] = [
+    { from: 'current', to: 'gate-b8', distance: '5 min' },
+    { from: 'current', to: 'starbucks', distance: '3 min' },
+    { from: 'current', to: 'duty-free', distance: '2 min' },
+    { from: 'current', to: 'restroom-1', distance: '1 min' },
+    { from: 'current', to: 'wifi-lounge', distance: '3 min' },
+  ];
+
+  const getPointColor = (type: string) => {
     switch (type) {
-      case 'terminal': return 'bg-blue-100 border-blue-300 text-blue-800';
-      case 'gate': return 'bg-green-100 border-green-300 text-green-800';
-      case 'service': return 'bg-purple-100 border-purple-300 text-purple-800';
-      case 'parking': return 'bg-orange-100 border-orange-300 text-orange-800';
-      case 'transport': return 'bg-gray-100 border-gray-300 text-gray-800';
-      default: return 'bg-gray-100 border-gray-300 text-gray-800';
+      case 'current': return 'fill-red-500';
+      case 'gate': return 'fill-blue-500';
+      case 'dining': return 'fill-green-500';
+      case 'shopping': return 'fill-purple-500';
+      case 'restroom': return 'fill-orange-500';
+      case 'service': return 'fill-gray-500';
+      default: return 'fill-gray-400';
+    }
+  };
+
+  const getPointBorderColor = (type: string) => {
+    switch (type) {
+      case 'current': return 'stroke-red-600';
+      case 'gate': return 'stroke-blue-600';
+      case 'dining': return 'stroke-green-600';
+      case 'shopping': return 'stroke-purple-600';
+      case 'restroom': return 'stroke-orange-600';
+      case 'service': return 'stroke-gray-600';
+      default: return 'stroke-gray-500';
     }
   };
 
@@ -49,92 +79,130 @@ export default function AirportMap() {
     <div className="bg-white rounded-lg p-4 shadow-sm border border-gray-100">
       <h4 className="font-semibold text-gray-900 mb-3 flex items-center">
         <MapPin className="w-5 h-5 mr-2 text-blue-600" />
-        LAX Airport Map
+        Terminal Route Map
       </h4>
       
       {/* Map Container */}
-      <div className="relative bg-gray-50 rounded-lg border border-gray-200 overflow-hidden" style={{ height: '300px' }}>
-        {/* Current Location Indicator */}
-        <div className="absolute top-2 left-2 bg-red-500 text-white px-2 py-1 rounded-full text-xs font-medium flex items-center">
-          <MapPin className="w-3 h-3 mr-1" />
-          You are here: Terminal 4
-        </div>
-        
-        {/* Map Areas */}
-        <svg className="absolute inset-0 w-full h-full" viewBox="0 0 200 100">
-          {mapAreas.map((area) => (
-            <g key={area.id}>
-              <rect
-                x={area.x}
-                y={area.y}
-                width={area.width}
-                height={area.height}
-                className={`${getAreaColor(area.type)} stroke-current stroke-1 hover:opacity-75 cursor-pointer`}
-                rx="2"
+      <div className="relative bg-gray-50 rounded-lg border border-gray-200 overflow-hidden" style={{ height: '280px' }}>
+        <svg className="absolute inset-0 w-full h-full" viewBox="0 0 150 100">
+          {/* Route paths - dashed lines connecting current location to key points */}
+          {routePaths.map((path, index) => {
+            const fromPoint = routePoints.find(p => p.id === path.from);
+            const toPoint = routePoints.find(p => p.id === path.to);
+            if (!fromPoint || !toPoint) return null;
+            
+            return (
+              <line
+                key={index}
+                x1={fromPoint.x}
+                y1={fromPoint.y}
+                x2={toPoint.x}
+                y2={toPoint.y}
+                stroke="#9CA3AF"
+                strokeWidth="1"
+                strokeDasharray="3,3"
+                opacity="0.6"
               />
+            );
+          })}
+          
+          {/* Route points */}
+          {routePoints.map((point) => (
+            <g key={point.id} className="cursor-pointer">
+              <circle
+                cx={point.x}
+                cy={point.y}
+                r={point.type === 'current' ? "4" : "3"}
+                className={`${getPointColor(point.type)} ${getPointBorderColor(point.type)} stroke-2 hover:opacity-75`}
+              />
+              
+              {/* Point labels */}
               <text
-                x={area.x + area.width / 2}
-                y={area.y + area.height / 2}
+                x={point.x}
+                y={point.y - 8}
                 textAnchor="middle"
-                dominantBaseline="middle"
-                className="text-xs font-medium fill-current"
-                style={{ fontSize: '3px' }}
+                className="text-xs font-medium fill-gray-700"
+                style={{ fontSize: '4px' }}
               >
-                {area.name}
+                {point.name}
               </text>
+              
+              {/* Current location indicator */}
+              {point.type === 'current' && (
+                <circle
+                  cx={point.x}
+                  cy={point.y}
+                  r="6"
+                  fill="none"
+                  stroke="#EF4444"
+                  strokeWidth="1"
+                  opacity="0.5"
+                >
+                  <animate
+                    attributeName="r"
+                    values="6;8;6"
+                    dur="2s"
+                    repeatCount="indefinite"
+                  />
+                </circle>
+              )}
             </g>
           ))}
-          
-          {/* Walkways */}
-          <line x1="10" y1="35" x2="95" y2="35" stroke="#6B7280" strokeWidth="1" strokeDasharray="2,2" />
-          <line x1="10" y1="55" x2="95" y2="55" stroke="#6B7280" strokeWidth="1" strokeDasharray="2,2" />
-          <line x1="115" y1="20" x2="115" y2="75" stroke="#6B7280" strokeWidth="1" strokeDasharray="2,2" />
-          
-          {/* Your Current Location */}
-          <circle cx="50" cy="85" r="3" fill="#EF4444" />
-          <text x="50" y="92" textAnchor="middle" className="text-xs font-bold fill-red-600" style={{ fontSize: '3px' }}>
-            Current Location
-          </text>
         </svg>
       </div>
       
       {/* Legend */}
-      <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
+      <div className="mt-4 grid grid-cols-3 gap-2 text-xs">
         <div className="flex items-center">
-          <div className="w-3 h-3 bg-blue-100 border border-blue-300 rounded mr-2"></div>
-          <span>Terminals</span>
-        </div>
-        <div className="flex items-center">
-          <div className="w-3 h-3 bg-green-100 border border-green-300 rounded mr-2"></div>
+          <div className="w-3 h-3 bg-blue-500 rounded-full mr-2"></div>
           <span>Gates</span>
         </div>
         <div className="flex items-center">
-          <div className="w-3 h-3 bg-purple-100 border border-purple-300 rounded mr-2"></div>
+          <div className="w-3 h-3 bg-green-500 rounded-full mr-2"></div>
+          <span>Dining</span>
+        </div>
+        <div className="flex items-center">
+          <div className="w-3 h-3 bg-purple-500 rounded-full mr-2"></div>
+          <span>Shopping</span>
+        </div>
+        <div className="flex items-center">
+          <div className="w-3 h-3 bg-orange-500 rounded-full mr-2"></div>
+          <span>Restrooms</span>
+        </div>
+        <div className="flex items-center">
+          <div className="w-3 h-3 bg-gray-500 rounded-full mr-2"></div>
           <span>Services</span>
         </div>
         <div className="flex items-center">
-          <div className="w-3 h-3 bg-orange-100 border border-orange-300 rounded mr-2"></div>
-          <span>Parking</span>
+          <div className="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
+          <span>You Are Here</span>
         </div>
       </div>
       
-      {/* Quick Navigation */}
+      {/* Quick Access */}
       <div className="mt-4 bg-blue-50 p-3 rounded-lg">
-        <h5 className="font-medium text-blue-900 mb-2">Quick Navigation</h5>
-        <div className="grid grid-cols-2 gap-2 text-sm">
-          <div className="flex items-center text-blue-800">
-            <Plane className="w-4 h-4 mr-2" />
-            <div>
-              <p className="font-medium">Your Gate: B8</p>
-              <p className="text-xs">Terminal 2, 5 min walk</p>
+        <h5 className="font-medium text-blue-900 mb-2">Quick Routes</h5>
+        <div className="space-y-2 text-sm">
+          <div className="flex justify-between items-center">
+            <div className="flex items-center text-blue-800">
+              <Plane className="w-4 h-4 mr-2" />
+              <span>To Your Gate (B8)</span>
             </div>
+            <span className="text-blue-600 font-medium">5 min walk</span>
           </div>
-          <div className="flex items-center text-blue-800">
-            <Coffee className="w-4 h-4 mr-2" />
-            <div>
-              <p className="font-medium">Nearest Dining</p>
-              <p className="text-xs">Food Court, Terminal 2</p>
+          <div className="flex justify-between items-center">
+            <div className="flex items-center text-green-800">
+              <Coffee className="w-4 h-4 mr-2" />
+              <span>To Starbucks</span>
             </div>
+            <span className="text-green-600 font-medium">3 min walk</span>
+          </div>
+          <div className="flex justify-between items-center">
+            <div className="flex items-center text-orange-800">
+              <Accessibility className="w-4 h-4 mr-2" />
+              <span>To Nearest Restroom</span>
+            </div>
+            <span className="text-orange-600 font-medium">1 min walk</span>
           </div>
         </div>
       </div>
