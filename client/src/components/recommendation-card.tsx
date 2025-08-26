@@ -1,4 +1,4 @@
-import { Coffee, Armchair, Star, ChevronRight, ShoppingCart } from "lucide-react";
+import { Coffee, Armchair, Star, ChevronRight, ShoppingCart, CheckCircle } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import type { Recommendation } from "@shared/schema";
@@ -9,6 +9,7 @@ interface RecommendationCardProps {
 
 export default function RecommendationCard({ recommendation }: RecommendationCardProps) {
   const [isOrdering, setIsOrdering] = useState(false);
+  const [isOrdered, setIsOrdered] = useState(false);
   const { toast } = useToast();
   const getIcon = (type: string) => {
     switch (type) {
@@ -33,13 +34,14 @@ export default function RecommendationCard({ recommendation }: RecommendationCar
   };
 
   const handleOrder = async () => {
-    if (recommendation.type !== "food") return;
+    if (recommendation.type !== "food" || isOrdered) return;
     
     setIsOrdering(true);
     
     // Simulate order processing
     setTimeout(() => {
       setIsOrdering(false);
+      setIsOrdered(true);
       toast({
         title: "Order Placed Successfully! 🎉",
         description: `Your order from ${recommendation.name} has been confirmed. Estimated pickup time: 15-20 minutes.`,
@@ -108,16 +110,23 @@ export default function RecommendationCard({ recommendation }: RecommendationCar
           {recommendation.type === "food" ? (
             <button 
               onClick={handleOrder}
-              disabled={isOrdering}
+              disabled={isOrdering || isOrdered}
               className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                isOrdering 
-                  ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                  : "bg-primary-600 text-white hover:bg-primary-700"
+                isOrdered
+                  ? "bg-green-100 text-green-800 cursor-default"
+                  : isOrdering 
+                    ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+                    : "bg-primary-600 text-white hover:bg-primary-700"
               }`}
               data-testid="button-order-food"
             >
               <div className="flex items-center justify-center">
-                {isOrdering ? (
+                {isOrdered ? (
+                  <>
+                    <CheckCircle className="w-3 h-3 mr-1" />
+                    Ordered
+                  </>
+                ) : isOrdering ? (
                   <>
                     <div className="animate-spin rounded-full h-3 w-3 border-b-2 border-gray-400 mr-2"></div>
                     Ordering...
