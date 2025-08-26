@@ -1,6 +1,7 @@
 import { Coffee, Armchair, Star, ChevronRight, ShoppingCart, CheckCircle } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { useOrder } from "@/contexts/OrderContext";
 import type { Recommendation } from "@shared/schema";
 
 interface RecommendationCardProps {
@@ -9,8 +10,10 @@ interface RecommendationCardProps {
 
 export default function RecommendationCard({ recommendation }: RecommendationCardProps) {
   const [isOrdering, setIsOrdering] = useState(false);
-  const [isOrdered, setIsOrdered] = useState(false);
+  const { addOrder, isOrdered: checkIsOrdered } = useOrder();
   const { toast } = useToast();
+  
+  const isOrdered = checkIsOrdered(recommendation.id);
   const getIcon = (type: string) => {
     switch (type) {
       case "food":
@@ -41,7 +44,7 @@ export default function RecommendationCard({ recommendation }: RecommendationCar
     // Simulate order processing
     setTimeout(() => {
       setIsOrdering(false);
-      setIsOrdered(true);
+      addOrder(recommendation.id);
       toast({
         title: "Order Placed Successfully! 🎉",
         description: `Your order from ${recommendation.name} has been confirmed. Estimated pickup time: 15-20 minutes.`,
