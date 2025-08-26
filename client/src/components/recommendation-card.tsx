@@ -1,0 +1,93 @@
+import { Coffee, Armchair, Star, ChevronRight } from "lucide-react";
+import type { Recommendation } from "@shared/schema";
+
+interface RecommendationCardProps {
+  recommendation: Recommendation;
+}
+
+export default function RecommendationCard({ recommendation }: RecommendationCardProps) {
+  const getIcon = (type: string) => {
+    switch (type) {
+      case "food":
+        return <Coffee className="text-orange-600 w-6 h-6" />;
+      case "lounge":
+        return <Armchair className="text-blue-600 w-6 h-6" />;
+      default:
+        return <Coffee className="text-gray-600 w-6 h-6" />;
+    }
+  };
+
+  const getIconBgColor = (type: string) => {
+    switch (type) {
+      case "food":
+        return "bg-orange-100";
+      case "lounge":
+        return "bg-blue-100";
+      default:
+        return "bg-gray-100";
+    }
+  };
+
+  return (
+    <div className="bg-white rounded-lg p-4 shadow-sm border border-gray-100" data-testid={`recommendation-${recommendation.id}`}>
+      <div className="flex items-start space-x-3">
+        <div className={`w-12 h-12 ${getIconBgColor(recommendation.type)} rounded-lg flex items-center justify-center`}>
+          {getIcon(recommendation.type)}
+        </div>
+        <div className="flex-1">
+          <h4 className="font-medium text-gray-900" data-testid="recommendation-name">
+            {recommendation.name}
+          </h4>
+          <p className="text-sm text-gray-600" data-testid="recommendation-description">
+            {recommendation.description}
+          </p>
+          <div className="flex items-center mt-1">
+            {recommendation.rating && (
+              <>
+                <div className="flex text-yellow-400">
+                  {[...Array(5)].map((_, i) => (
+                    <Star 
+                      key={i} 
+                      className={`w-3 h-3 ${
+                        i < Math.floor(parseFloat(recommendation.rating || "0")) 
+                          ? "fill-current" 
+                          : ""
+                      }`} 
+                    />
+                  ))}
+                </div>
+                <span className="text-xs text-gray-500 ml-1" data-testid="recommendation-rating">
+                  {recommendation.rating}
+                </span>
+              </>
+            )}
+            {recommendation.status && (
+              <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full" data-testid="recommendation-status">
+                {recommendation.status}
+              </span>
+            )}
+            {recommendation.distance && (
+              <>
+                <span className="text-xs text-gray-400 mx-1">•</span>
+                <span className="text-xs text-gray-500" data-testid="recommendation-distance">
+                  {recommendation.distance}
+                </span>
+              </>
+            )}
+            {recommendation.location && (
+              <>
+                <span className="text-xs text-gray-400 mx-1">•</span>
+                <span className="text-xs text-gray-500" data-testid="recommendation-location">
+                  {recommendation.location}
+                </span>
+              </>
+            )}
+          </div>
+        </div>
+        <button className="text-primary-600 text-sm font-medium" data-testid="button-view-details">
+          <ChevronRight className="w-4 h-4" />
+        </button>
+      </div>
+    </div>
+  );
+}

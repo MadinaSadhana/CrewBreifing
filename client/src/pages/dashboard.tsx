@@ -1,0 +1,135 @@
+import { useQuery } from "@tanstack/react-query";
+import { useState, useEffect } from "react";
+import Header from "@/components/header";
+import TabNavigation from "@/components/tab-navigation";
+import FlightScheduleCard from "@/components/flight-schedule-card";
+import WeatherCard from "@/components/weather-card";
+import TrafficCard from "@/components/traffic-card";
+import RecommendationCard from "@/components/recommendation-card";
+import QuickActions from "@/components/quick-actions";
+import BottomActionBar from "@/components/bottom-action-bar";
+import type { User, Flight, Weather, Traffic, Recommendation } from "@shared/schema";
+
+export default function Dashboard() {
+  const [activeTab, setActiveTab] = useState("dashboard");
+  const [currentTime, setCurrentTime] = useState(new Date());
+
+  const { data: user } = useQuery<User>({
+    queryKey: ["/api/user"],
+  });
+
+  const { data: flight } = useQuery<Flight>({
+    queryKey: ["/api/flight"],
+  });
+
+  const { data: weatherData } = useQuery<Weather[]>({
+    queryKey: ["/api/weather"],
+  });
+
+  const { data: trafficData } = useQuery<Traffic>({
+    queryKey: ["/api/traffic"],
+  });
+
+  const { data: recommendations } = useQuery<Recommendation[]>({
+    queryKey: ["/api/recommendations"],
+  });
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentTime(new Date());
+    }, 60000);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  const currentWeather = weatherData?.find(w => !w.isDestination);
+  const destinationWeather = weatherData?.find(w => w.isDestination);
+
+  return (
+    <div className="max-w-md mx-auto bg-white min-h-screen shadow-xl" data-testid="mobile-app">
+      <Header user={user} currentTime={currentTime} />
+      <TabNavigation activeTab={activeTab} onTabChange={setActiveTab} />
+      
+      <main className="pb-20 overflow-y-auto" style={{ height: "calc(100vh - 200px)" }} data-testid="main-content">
+        {activeTab === "dashboard" && (
+          <>
+            {flight && <FlightScheduleCard flight={flight} />}
+            
+            <div className="px-4 mb-4">
+              <div className="grid grid-cols-2 gap-4">
+                {currentWeather && <WeatherCard weather={currentWeather} />}
+                {trafficData && <TrafficCard traffic={trafficData} />}
+              </div>
+            </div>
+
+            {destinationWeather && (
+              <div className="px-4 mb-4">
+                <WeatherCard weather={destinationWeather} isDestination />
+              </div>
+            )}
+
+            {recommendations && recommendations.length > 0 && (
+              <div className="px-4 mb-4">
+                <h3 className="font-semibold text-gray-900 mb-3" data-testid="recommendations-title">
+                  Recommended for You
+                </h3>
+                <div className="space-y-3">
+                  {recommendations.map((rec) => (
+                    <RecommendationCard key={rec.id} recommendation={rec} />
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <QuickActions />
+          </>
+        )}
+
+        {activeTab === "weather" && destinationWeather && (
+          <div className="p-4">
+            <div className="space-y-4">
+              {currentWeather && <WeatherCard weather={currentWeather} />}
+              <WeatherCard weather={destinationWeather} isDestination />
+            </div>
+          </div>
+        )}
+
+        {activeTab === "traffic" && trafficData && (
+          <div className="p-4">
+            <TrafficCard traffic={trafficData} />
+          </div>
+        )}
+
+        {activeTab === "food" && recommendations && (
+          <div className="p-4">
+            <h3 className="font-semibold text-gray-900 mb-3">Dining Options</h3>
+            <div className="space-y-3">
+              {recommendations
+                .filter(rec => rec.type === "food")
+                .map((rec) => (
+                  <RecommendationCard key={rec.id} recommendation={rec} />
+                ))
+              }
+            </div>
+          </div>
+        )}
+
+        {activeTab === "airport" && recommendations && (
+          <div className="p-4">
+            <h3 className="font-semibold text-gray-900 mb-3">Airport Services</h3>
+            <div className="space-y-3">
+              {recommendations
+                .filter(rec => rec.type === "lounge" || rec.type === "service")
+                .map((rec) => (
+                  <RecommendationCard key={rec.id} recommendation={rec} />
+                ))
+              }
+            </div>
+          </div>
+        )}
+      </main>
+
+      <BottomActionBar />
+    </div>
+  );
+}

@@ -1,0 +1,197 @@
+import { 
+  type User, 
+  type InsertUser, 
+  type Flight, 
+  type InsertFlight,
+  type Weather,
+  type InsertWeather,
+  type Traffic,
+  type InsertTraffic,
+  type Recommendation,
+  type InsertRecommendation
+} from "@shared/schema";
+import { randomUUID } from "crypto";
+
+export interface IStorage {
+  getUser(id: string): Promise<User | undefined>;
+  getUserByUsername(username: string): Promise<User | undefined>;
+  createUser(user: InsertUser): Promise<User>;
+  
+  getTodaysFlight(userId: string): Promise<Flight | undefined>;
+  createFlight(flight: InsertFlight): Promise<Flight>;
+  
+  getWeatherData(userId: string): Promise<Weather[]>;
+  createWeatherData(weather: InsertWeather): Promise<Weather>;
+  
+  getTrafficData(userId: string): Promise<Traffic | undefined>;
+  createTrafficData(traffic: InsertTraffic): Promise<Traffic>;
+  
+  getRecommendations(userId: string): Promise<Recommendation[]>;
+  createRecommendation(recommendation: InsertRecommendation): Promise<Recommendation>;
+}
+
+export class MemStorage implements IStorage {
+  private users: Map<string, User>;
+  private flights: Map<string, Flight>;
+  private weather: Map<string, Weather>;
+  private traffic: Map<string, Traffic>;
+  private recommendations: Map<string, Recommendation>;
+
+  constructor() {
+    this.users = new Map();
+    this.flights = new Map();
+    this.weather = new Map();
+    this.traffic = new Map();
+    this.recommendations = new Map();
+    
+    // Initialize with sample data
+    this.initializeSampleData();
+  }
+
+  private async initializeSampleData() {
+    // Create sample user
+    const sampleUser = await this.createUser({
+      username: "sarah.mitchell",
+      password: "password123",
+      name: "Capt. Sarah Mitchell",
+      pilotId: "SM4429"
+    });
+
+    // Create sample flight
+    await this.createFlight({
+      flightNumber: "AA 1847",
+      aircraft: "Boeing 737-800",
+      status: "ON TIME",
+      duration: "5h 25m",
+      departureCode: "LAX",
+      departureCity: "Los Angeles",
+      departureTime: "10:30 AM",
+      departureGate: "A12",
+      arrivalCode: "JFK",
+      arrivalCity: "New York",
+      arrivalTime: "06:55 PM",
+      arrivalGate: "B8",
+      userId: sampleUser.id,
+      flightDate: new Date().toISOString().split('T')[0]
+    });
+
+    // Create sample weather data
+    await this.createWeatherData({
+      location: "Los Angeles, CA",
+      temperature: "72°F",
+      condition: "Sunny",
+      isDestination: false,
+      userId: sampleUser.id
+    });
+
+    await this.createWeatherData({
+      location: "New York, NY",
+      temperature: "58°F",
+      condition: "Partly Cloudy",
+      visibility: "10 mi",
+      wind: "8 mph NE",
+      humidity: "65%",
+      isDestination: true,
+      userId: sampleUser.id
+    });
+
+    // Create sample traffic data
+    await this.createTrafficData({
+      destination: "LAX Airport",
+      duration: "32 min",
+      status: "Light Traffic",
+      userId: sampleUser.id
+    });
+
+    // Create sample recommendations
+    await this.createRecommendation({
+      name: "Starbucks Coffee",
+      type: "food",
+      description: "Quick coffee and pastries",
+      rating: "4.2",
+      distance: "0.3 mi",
+      userId: sampleUser.id
+    });
+
+    await this.createRecommendation({
+      name: "American Airlines Admirals Club",
+      type: "lounge",
+      description: "Terminal 4, Level 2 - Lounge Access",
+      status: "Open Now",
+      location: "5 min walk from gate",
+      userId: sampleUser.id
+    });
+  }
+
+  async getUser(id: string): Promise<User | undefined> {
+    return this.users.get(id);
+  }
+
+  async getUserByUsername(username: string): Promise<User | undefined> {
+    return Array.from(this.users.values()).find(
+      (user) => user.username === username,
+    );
+  }
+
+  async createUser(insertUser: InsertUser): Promise<User> {
+    const id = randomUUID();
+    const user: User = { ...insertUser, id };
+    this.users.set(id, user);
+    return user;
+  }
+
+  async getTodaysFlight(userId: string): Promise<Flight | undefined> {
+    const today = new Date().toISOString().split('T')[0];
+    return Array.from(this.flights.values()).find(
+      (flight) => flight.userId === userId && flight.flightDate === today
+    );
+  }
+
+  async createFlight(insertFlight: InsertFlight): Promise<Flight> {
+    const id = randomUUID();
+    const flight: Flight = { ...insertFlight, id };
+    this.flights.set(id, flight);
+    return flight;
+  }
+
+  async getWeatherData(userId: string): Promise<Weather[]> {
+    return Array.from(this.weather.values()).filter(
+      (weather) => weather.userId === userId
+    );
+  }
+
+  async createWeatherData(insertWeather: InsertWeather): Promise<Weather> {
+    const id = randomUUID();
+    const weather: Weather = { ...insertWeather, id };
+    this.weather.set(id, weather);
+    return weather;
+  }
+
+  async getTrafficData(userId: string): Promise<Traffic | undefined> {
+    return Array.from(this.traffic.values()).find(
+      (traffic) => traffic.userId === userId
+    );
+  }
+
+  async createTrafficData(insertTraffic: InsertTraffic): Promise<Traffic> {
+    const id = randomUUID();
+    const traffic: Traffic = { ...insertTraffic, id };
+    this.traffic.set(id, traffic);
+    return traffic;
+  }
+
+  async getRecommendations(userId: string): Promise<Recommendation[]> {
+    return Array.from(this.recommendations.values()).filter(
+      (rec) => rec.userId === userId
+    );
+  }
+
+  async createRecommendation(insertRecommendation: InsertRecommendation): Promise<Recommendation> {
+    const id = randomUUID();
+    const recommendation: Recommendation = { ...insertRecommendation, id };
+    this.recommendations.set(id, recommendation);
+    return recommendation;
+  }
+}
+
+export const storage = new MemStorage();
