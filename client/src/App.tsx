@@ -5,6 +5,10 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Dashboard from "@/pages/dashboard";
 import Briefing from "@/pages/briefing";
+import Checklist from "@/pages/checklist";
+import Crew from "@/pages/crew";
+import Notams from "@/pages/notams";
+import Dispatch from "@/pages/dispatch";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -12,6 +16,10 @@ function Router() {
     <Switch>
       <Route path="/" component={Dashboard} />
       <Route path="/briefing" component={Briefing} />
+      <Route path="/checklist" component={Checklist} />
+      <Route path="/crew" component={Crew} />
+      <Route path="/notams" component={Notams} />
+      <Route path="/dispatch" component={Dispatch} />
       <Route component={NotFound} />
     </Switch>
   );

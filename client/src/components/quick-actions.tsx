@@ -1,6 +1,9 @@
 import { ClipboardList, Users, AlertTriangle, Headphones, ChevronRight } from "lucide-react";
+import { useLocation } from "wouter";
 
 export default function QuickActions() {
+  const [, setLocation] = useLocation();
+
   const actions = [
     {
       id: "checklist",
@@ -8,6 +11,7 @@ export default function QuickActions() {
       description: "Review safety procedures",
       icon: ClipboardList,
       color: "text-green-600",
+      path: "/checklist",
     },
     {
       id: "crew",
@@ -15,6 +19,7 @@ export default function QuickActions() {
       description: "View team details",
       icon: Users,
       color: "text-blue-600",
+      path: "/crew",
     },
     {
       id: "notams",
@@ -22,6 +27,7 @@ export default function QuickActions() {
       description: "Flight notices",
       icon: AlertTriangle,
       color: "text-orange-600",
+      path: "/notams",
     },
     {
       id: "dispatch",
@@ -29,6 +35,7 @@ export default function QuickActions() {
       description: "24/7 support",
       icon: Headphones,
       color: "text-purple-600",
+      path: "/dispatch",
     },
   ];
 
@@ -42,6 +49,7 @@ export default function QuickActions() {
           return (
             <button
               key={action.id}
+              onClick={() => setLocation(action.path)}
               className="bg-white rounded-lg p-4 shadow-sm border border-gray-100 text-left hover:shadow-md transition-shadow"
               data-testid={`button-${action.id}`}
             >
