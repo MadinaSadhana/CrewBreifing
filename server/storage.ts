@@ -51,11 +51,11 @@ export class MemStorage implements IStorage {
   private async initializeSampleData() {
     // Create sample user
     const sampleUser = await this.createUser({
-      username: "zoya.agarwal",
+      username: "sarah.mitchell",
       password: "password123",
-      name: "Capt. Zoya Agarwal",
-      pilotId: "ZA4429",
-      picture: "/attached_assets/indian-female-pilot-captain-zoya-agarwal_1756175052078.webp"
+      name: "Capt. Sarah Mitchell",
+      pilotId: "SM4429",
+      picture: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=150&h=150&q=80"
     });
 
     // Create sample flight
