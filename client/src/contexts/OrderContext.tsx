@@ -3,6 +3,7 @@ import { createContext, useContext, useState, ReactNode } from 'react';
 interface OrderContextType {
   orderedItems: Set<string>;
   addOrder: (itemId: string) => void;
+  removeOrder: (itemId: string) => void;
   isOrdered: (itemId: string) => boolean;
 }
 
@@ -15,12 +16,20 @@ export function OrderProvider({ children }: { children: ReactNode }) {
     setOrderedItems(prev => new Set([...Array.from(prev), itemId]));
   };
 
+  const removeOrder = (itemId: string) => {
+    setOrderedItems(prev => {
+      const newSet = new Set(Array.from(prev));
+      newSet.delete(itemId);
+      return newSet;
+    });
+  };
+
   const isOrdered = (itemId: string) => {
     return orderedItems.has(itemId);
   };
 
   return (
-    <OrderContext.Provider value={{ orderedItems, addOrder, isOrdered }}>
+    <OrderContext.Provider value={{ orderedItems, addOrder, removeOrder, isOrdered }}>
       {children}
     </OrderContext.Provider>
   );

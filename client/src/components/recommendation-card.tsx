@@ -1,4 +1,4 @@
-import { Coffee, Armchair, Star, ChevronRight, ShoppingCart, CheckCircle } from "lucide-react";
+import { Coffee, Armchair, Star, ChevronRight, ShoppingCart, CheckCircle, X } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { useOrder } from "@/contexts/OrderContext";
@@ -10,7 +10,8 @@ interface RecommendationCardProps {
 
 export default function RecommendationCard({ recommendation }: RecommendationCardProps) {
   const [isOrdering, setIsOrdering] = useState(false);
-  const { addOrder, isOrdered: checkIsOrdered } = useOrder();
+  const [isCancelling, setIsCancelling] = useState(false);
+  const { addOrder, removeOrder, isOrdered: checkIsOrdered } = useOrder();
   const { toast } = useToast();
   
   const isOrdered = checkIsOrdered(recommendation.id);
@@ -51,6 +52,23 @@ export default function RecommendationCard({ recommendation }: RecommendationCar
         duration: 5000,
       });
     }, 1500);
+  };
+
+  const handleCancelOrder = async () => {
+    if (recommendation.type !== "food" || !isOrdered) return;
+    
+    setIsCancelling(true);
+    
+    // Simulate cancellation processing
+    setTimeout(() => {
+      setIsCancelling(false);
+      removeOrder(recommendation.id);
+      toast({
+        title: "Order Cancelled",
+        description: `Your order from ${recommendation.name} has been cancelled successfully.`,
+        duration: 3000,
+      });
+    }, 1000);
   };
 
   return (
@@ -111,37 +129,66 @@ export default function RecommendationCard({ recommendation }: RecommendationCar
         </div>
         <div className="flex flex-col space-y-2">
           {recommendation.type === "food" ? (
-            <button 
-              onClick={handleOrder}
-              disabled={isOrdering || isOrdered}
-              className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                isOrdered
-                  ? "bg-green-100 text-green-800 cursor-default"
-                  : isOrdering 
-                    ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                    : "bg-primary-600 text-white hover:bg-primary-700"
-              }`}
-              data-testid="button-order-food"
-            >
-              <div className="flex items-center justify-center">
-                {isOrdered ? (
-                  <>
-                    <CheckCircle className="w-3 h-3 mr-1" />
-                    Ordered
-                  </>
-                ) : isOrdering ? (
-                  <>
-                    <div className="animate-spin rounded-full h-3 w-3 border-b-2 border-gray-400 mr-2"></div>
-                    Ordering...
-                  </>
-                ) : (
-                  <>
-                    <ShoppingCart className="w-3 h-3 mr-1" />
-                    Order Now
-                  </>
-                )}
-              </div>
-            </button>
+            <div className="flex flex-col space-y-2">
+              <button 
+                onClick={handleOrder}
+                disabled={isOrdering || isOrdered}
+                className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  isOrdered
+                    ? "bg-green-100 text-green-800 cursor-default"
+                    : isOrdering 
+                      ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+                      : "bg-primary-600 text-white hover:bg-primary-700"
+                }`}
+                data-testid="button-order-food"
+              >
+                <div className="flex items-center justify-center">
+                  {isOrdered ? (
+                    <>
+                      <CheckCircle className="w-3 h-3 mr-1" />
+                      Ordered
+                    </>
+                  ) : isOrdering ? (
+                    <>
+                      <div className="animate-spin rounded-full h-3 w-3 border-b-2 border-gray-400 mr-2"></div>
+                      Ordering...
+                    </>
+                  ) : (
+                    <>
+                      <ShoppingCart className="w-3 h-3 mr-1" />
+                      Order Now
+                    </>
+                  )}
+                </div>
+              </button>
+              
+              {isOrdered && (
+                <button 
+                  onClick={handleCancelOrder}
+                  disabled={isCancelling}
+                  className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors ${
+                    isCancelling 
+                      ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+                      : "bg-red-100 text-red-700 hover:bg-red-200"
+                  }`}
+                  data-testid="button-cancel-order"
+                >
+                  <div className="flex items-center justify-center">
+                    {isCancelling ? (
+                      <>
+                        <div className="animate-spin rounded-full h-2 w-2 border-b-2 border-gray-400 mr-1"></div>
+                        Cancelling...
+                      </>
+                    ) : (
+                      <>
+                        <X className="w-2 h-2 mr-1" />
+                        Cancel Order
+                      </>
+                    )}
+                  </div>
+                </button>
+              )}
+            </div>
           ) : (
             <button className="text-primary-600 text-sm font-medium" data-testid="button-view-details">
               <ChevronRight className="w-4 h-4" />
