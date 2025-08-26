@@ -149,7 +149,11 @@ export class MemStorage implements IStorage {
 
   async createFlight(insertFlight: InsertFlight): Promise<Flight> {
     const id = randomUUID();
-    const flight: Flight = { ...insertFlight, id };
+    const flight: Flight = { 
+      ...insertFlight, 
+      id,
+      userId: insertFlight.userId || null,
+    };
     this.flights.set(id, flight);
     return flight;
   }
@@ -162,7 +166,15 @@ export class MemStorage implements IStorage {
 
   async createWeatherData(insertWeather: InsertWeather): Promise<Weather> {
     const id = randomUUID();
-    const weather: Weather = { ...insertWeather, id };
+    const weather: Weather = { 
+      ...insertWeather, 
+      id,
+      userId: insertWeather.userId || null,
+      visibility: insertWeather.visibility || null,
+      wind: insertWeather.wind || null,
+      humidity: insertWeather.humidity || null,
+      isDestination: insertWeather.isDestination || null,
+    };
     this.weather.set(id, weather);
     return weather;
   }
@@ -175,7 +187,11 @@ export class MemStorage implements IStorage {
 
   async createTrafficData(insertTraffic: InsertTraffic): Promise<Traffic> {
     const id = randomUUID();
-    const traffic: Traffic = { ...insertTraffic, id };
+    const traffic: Traffic = { 
+      ...insertTraffic, 
+      id,
+      userId: insertTraffic.userId || null,
+    };
     this.traffic.set(id, traffic);
     return traffic;
   }
@@ -188,7 +204,15 @@ export class MemStorage implements IStorage {
 
   async createRecommendation(insertRecommendation: InsertRecommendation): Promise<Recommendation> {
     const id = randomUUID();
-    const recommendation: Recommendation = { ...insertRecommendation, id };
+    const recommendation: Recommendation = { 
+      ...insertRecommendation, 
+      id,
+      userId: insertRecommendation.userId || null,
+      rating: insertRecommendation.rating || null,
+      distance: insertRecommendation.distance || null,
+      status: insertRecommendation.status || null,
+      location: insertRecommendation.location || null,
+    };
     this.recommendations.set(id, recommendation);
     return recommendation;
   }
