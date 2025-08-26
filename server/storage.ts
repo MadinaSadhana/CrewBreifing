@@ -54,7 +54,8 @@ export class MemStorage implements IStorage {
       username: "sarah.mitchell",
       password: "password123",
       name: "Capt. Sarah Mitchell",
-      pilotId: "SM4429"
+      pilotId: "SM4429",
+      picture: "https://images.unsplash.com/photo-1494790108755-2616b612b390?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=150&h=150&q=80"
     });
 
     // Create sample flight
@@ -338,7 +339,11 @@ export class MemStorage implements IStorage {
 
   async createUser(insertUser: InsertUser): Promise<User> {
     const id = randomUUID();
-    const user: User = { ...insertUser, id };
+    const user: User = { 
+      ...insertUser, 
+      id,
+      picture: insertUser.picture || null
+    };
     this.users.set(id, user);
     return user;
   }

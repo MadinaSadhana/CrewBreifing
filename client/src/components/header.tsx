@@ -30,8 +30,17 @@ export default function Header({ user, currentTime }: HeaderProps) {
     <header className="bg-primary-700 text-white p-4 pb-6" data-testid="header">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 bg-primary-500 rounded-full flex items-center justify-center">
-            <User className="text-white w-5 h-5" data-testid="user-avatar" />
+          <div className="w-10 h-10 bg-primary-500 rounded-full flex items-center justify-center overflow-hidden">
+            {user?.picture ? (
+              <img 
+                src={user.picture} 
+                alt={user.name}
+                className="w-full h-full object-cover"
+                data-testid="user-picture"
+              />
+            ) : (
+              <User className="text-white w-5 h-5" data-testid="user-avatar" />
+            )}
           </div>
           <div>
             <p className="font-semibold" data-testid="user-name">

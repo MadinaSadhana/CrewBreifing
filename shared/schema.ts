@@ -9,6 +9,7 @@ export const users = pgTable("users", {
   password: text("password").notNull(),
   name: text("name").notNull(),
   pilotId: text("pilot_id").notNull(),
+  picture: text("picture"),
 });
 
 export const flights = pgTable("flights", {
