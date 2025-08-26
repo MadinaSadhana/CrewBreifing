@@ -146,20 +146,44 @@ export default function AirportMap() {
       <div className="flex">
         {/* Map Container */}
         <div className="flex-1 p-4">
-          <div className="relative bg-gradient-to-br from-blue-50 to-gray-50 rounded-lg border border-gray-200 overflow-hidden" style={{ height: '320px' }}>
-            <svg className="absolute inset-0 w-full h-full" viewBox="0 0 150 100">
-              {/* Background grid */}
+          <div className="relative bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 rounded-xl border-2 border-slate-200 overflow-hidden shadow-inner" style={{ height: '400px' }}>
+            <svg className="absolute inset-0 w-full h-full" viewBox="0 0 160 110">
+              {/* Background patterns */}
               <defs>
-                <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
-                  <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#E5E7EB" strokeWidth="0.5" opacity="0.3"/>
+                <pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse">
+                  <path d="M 8 0 L 0 0 0 8" fill="none" stroke="#CBD5E1" strokeWidth="0.3" opacity="0.4"/>
                 </pattern>
+                <linearGradient id="terminalGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style={{stopColor:"#F1F5F9", stopOpacity:0.8}} />
+                  <stop offset="50%" style={{stopColor:"#E2E8F0", stopOpacity:0.6}} />
+                  <stop offset="100%" style={{stopColor:"#CBD5E1", stopOpacity:0.4}} />
+                </linearGradient>
+                <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="1" dy="1" stdDeviation="1" floodColor="#64748B" floodOpacity="0.2"/>
+                </filter>
               </defs>
               <rect width="100%" height="100%" fill="url(#grid)" />
               
-              {/* Terminal outline */}
-              <rect x="15" y="20" width="120" height="60" fill="none" stroke="#6B7280" strokeWidth="2" strokeDasharray="5,5" opacity="0.4" rx="5" />
+              {/* Terminal building structure */}
+              <rect x="20" y="25" width="120" height="60" fill="url(#terminalGradient)" stroke="#475569" strokeWidth="1.5" rx="8" filter="url(#shadow)" />
               
-              {/* Route paths */}
+              {/* Terminal sections */}
+              <rect x="25" y="30" width="35" height="50" fill="#F8FAFC" stroke="#64748B" strokeWidth="0.8" rx="4" opacity="0.7" />
+              <rect x="65" y="30" width="35" height="50" fill="#F8FAFC" stroke="#64748B" strokeWidth="0.8" rx="4" opacity="0.7" />
+              <rect x="105" y="30" width="30" height="50" fill="#F8FAFC" stroke="#64748B" strokeWidth="0.8" rx="4" opacity="0.7" />
+              
+              {/* Concourse walkways */}
+              <rect x="22" y="50" width="116" height="8" fill="#E2E8F0" stroke="#94A3B8" strokeWidth="0.5" rx="2" opacity="0.8" />
+              <rect x="22" y="62" width="116" height="8" fill="#E2E8F0" stroke="#94A3B8" strokeWidth="0.5" rx="2" opacity="0.8" />
+              
+              {/* Directional arrows on walkways */}
+              <polygon points="30,54 35,54 32.5,57" fill="#6366F1" opacity="0.6" />
+              <polygon points="50,54 55,54 52.5,57" fill="#6366F1" opacity="0.6" />
+              <polygon points="70,54 75,54 72.5,57" fill="#6366F1" opacity="0.6" />
+              <polygon points="90,54 95,54 92.5,57" fill="#6366F1" opacity="0.6" />
+              <polygon points="110,54 115,54 112.5,57" fill="#6366F1" opacity="0.6" />
+              
+              {/* Route paths with enhanced styling */}
               {routePaths.map((path, index) => {
                 const fromPoint = routePoints.find(p => p.id === path.from);
                 const toPoint = routePoints.find(p => p.id === path.to);
@@ -168,91 +192,221 @@ export default function AirportMap() {
                 const isSelected = selectedPoint?.id === toPoint.id;
                 
                 return (
-                  <line
-                    key={index}
-                    x1={fromPoint.x}
-                    y1={fromPoint.y}
-                    x2={toPoint.x}
-                    y2={toPoint.y}
-                    stroke={isSelected ? "#3B82F6" : "#9CA3AF"}
-                    strokeWidth={isSelected ? "2" : "1"}
-                    strokeDasharray="3,3"
-                    opacity={isSelected ? "0.8" : "0.4"}
-                  />
+                  <g key={index}>
+                    {/* Shadow line for depth */}
+                    <line
+                      x1={fromPoint.x + 0.5}
+                      y1={fromPoint.y + 0.5}
+                      x2={toPoint.x + 0.5}
+                      y2={toPoint.y + 0.5}
+                      stroke="#000000"
+                      strokeWidth={isSelected ? "2.5" : "1.5"}
+                      strokeDasharray="4,4"
+                      opacity="0.1"
+                    />
+                    {/* Main route line */}
+                    <line
+                      x1={fromPoint.x}
+                      y1={fromPoint.y}
+                      x2={toPoint.x}
+                      y2={toPoint.y}
+                      stroke={isSelected ? "#2563EB" : "#64748B"}
+                      strokeWidth={isSelected ? "2" : "1.2"}
+                      strokeDasharray="4,4"
+                      opacity={isSelected ? "0.9" : "0.5"}
+                      strokeLinecap="round"
+                    />
+                    {/* Animated flow dots for selected route */}
+                    {isSelected && (
+                      <circle r="1.5" fill="#2563EB" opacity="0.8">
+                        <animateMotion dur="3s" repeatCount="indefinite">
+                          <path d={`M ${fromPoint.x} ${fromPoint.y} L ${toPoint.x} ${toPoint.y}`} />
+                        </animateMotion>
+                      </circle>
+                    )}
+                  </g>
                 );
               })}
               
-              {/* Route points */}
+              {/* Enhanced route points with 3D effect */}
               {routePoints.map((point) => {
                 const isVisible = point.type === 'current' || filteredPoints.some(p => p.id === point.id) || selectedPoint?.id === point.id;
                 if (!isVisible) return null;
                 
                 const isSelected = selectedPoint?.id === point.id;
+                const pointSize = point.type === 'current' ? 6 : isSelected ? 5 : 4;
                 
                 return (
                   <g 
                     key={point.id} 
-                    className="cursor-pointer" 
+                    className="cursor-pointer transform transition-all duration-200 hover:scale-110" 
                     onClick={() => setSelectedPoint(point.type === 'current' ? null : point)}
                     data-testid={`map-point-${point.id}`}
                   >
+                    {/* Drop shadow */}
+                    <circle
+                      cx={point.x + 1}
+                      cy={point.y + 1}
+                      r={pointSize}
+                      fill="#000000"
+                      opacity="0.2"
+                    />
+                    
+                    {/* Outer ring for depth */}
                     <circle
                       cx={point.x}
                       cy={point.y}
-                      r={point.type === 'current' ? "5" : isSelected ? "4" : "3"}
-                      className={`${getPointColor(point.type)} ${getPointBorderColor(point.type)} stroke-2 hover:opacity-75 transition-all`}
-                      style={{ filter: isSelected ? 'drop-shadow(0 2px 4px rgba(0,0,0,0.2))' : 'none' }}
+                      r={pointSize + 1}
+                      className={getPointBorderColor(point.type)}
+                      strokeWidth="2"
+                      fill="none"
+                      opacity="0.6"
                     />
                     
-                    {/* Point labels */}
+                    {/* Main point */}
+                    <circle
+                      cx={point.x}
+                      cy={point.y}
+                      r={pointSize}
+                      className={`${getPointColor(point.type)} stroke-white`}
+                      strokeWidth="1.5"
+                      style={{ 
+                        filter: isSelected ? 'drop-shadow(0 3px 6px rgba(0,0,0,0.3)) brightness(1.1)' : 'drop-shadow(0 1px 3px rgba(0,0,0,0.2))',
+                        transition: 'all 0.2s ease'
+                      }}
+                    />
+                    
+                    {/* Inner highlight for glossy effect */}
+                    <circle
+                      cx={point.x - 1}
+                      cy={point.y - 1}
+                      r={pointSize * 0.4}
+                      fill="#FFFFFF"
+                      opacity="0.4"
+                    />
+                    
+                    {/* Icon overlay for non-current points */}
+                    {point.type !== 'current' && (
+                      <foreignObject
+                        x={point.x - 3}
+                        y={point.y - 3}
+                        width="6"
+                        height="6"
+                        className="pointer-events-none"
+                      >
+                        <point.icon 
+                          className="w-1.5 h-1.5 text-white" 
+                          style={{ fontSize: '2px' }}
+                        />
+                      </foreignObject>
+                    )}
+                    
+                    {/* Enhanced label with background */}
+                    <rect
+                      x={point.x - 15}
+                      y={point.y - (point.type === 'current' ? 18 : 16)}
+                      width="30"
+                      height="8"
+                      fill={isSelected ? "#1E40AF" : "#475569"}
+                      rx="4"
+                      opacity="0.9"
+                    />
                     <text
                       x={point.x}
-                      y={point.y - (point.type === 'current' ? 10 : 8)}
+                      y={point.y - (point.type === 'current' ? 12 : 10)}
                       textAnchor="middle"
-                      className={`text-xs font-medium ${isSelected ? 'fill-blue-700' : 'fill-gray-700'}`}
-                      style={{ fontSize: '4px' }}
+                      className="font-semibold fill-white"
+                      style={{ fontSize: '3.5px' }}
                     >
                       {point.name}
                     </text>
                     
-                    {/* Current location indicator */}
+                    {/* Current location radar effect */}
                     {point.type === 'current' && (
-                      <circle
-                        cx={point.x}
-                        cy={point.y}
-                        r="7"
-                        fill="none"
-                        stroke="#EF4444"
-                        strokeWidth="1"
-                        opacity="0.5"
-                      >
-                        <animate
-                          attributeName="r"
-                          values="7;9;7"
-                          dur="2s"
-                          repeatCount="indefinite"
-                        />
-                      </circle>
+                      <>
+                        <circle
+                          cx={point.x}
+                          cy={point.y}
+                          r="10"
+                          fill="none"
+                          stroke="#EF4444"
+                          strokeWidth="1.5"
+                          opacity="0.4"
+                        >
+                          <animate
+                            attributeName="r"
+                            values="10;15;10"
+                            dur="2s"
+                            repeatCount="indefinite"
+                          />
+                          <animate
+                            attributeName="opacity"
+                            values="0.4;0.1;0.4"
+                            dur="2s"
+                            repeatCount="indefinite"
+                          />
+                        </circle>
+                        <circle
+                          cx={point.x}
+                          cy={point.y}
+                          r="8"
+                          fill="none"
+                          stroke="#EF4444"
+                          strokeWidth="1"
+                          opacity="0.6"
+                        >
+                          <animate
+                            attributeName="r"
+                            values="8;12;8"
+                            dur="1.5s"
+                            repeatCount="indefinite"
+                          />
+                        </circle>
+                      </>
                     )}
                     
-                    {/* Selection highlight */}
+                    {/* Enhanced selection highlight with pulse */}
                     {isSelected && point.type !== 'current' && (
-                      <circle
-                        cx={point.x}
-                        cy={point.y}
-                        r="6"
-                        fill="none"
-                        stroke="#3B82F6"
-                        strokeWidth="2"
-                        opacity="0.6"
-                      >
-                        <animate
-                          attributeName="r"
-                          values="6;8;6"
-                          dur="1.5s"
-                          repeatCount="indefinite"
-                        />
-                      </circle>
+                      <>
+                        <circle
+                          cx={point.x}
+                          cy={point.y}
+                          r="8"
+                          fill="none"
+                          stroke="#2563EB"
+                          strokeWidth="2"
+                          opacity="0.7"
+                        >
+                          <animate
+                            attributeName="r"
+                            values="8;12;8"
+                            dur="1.5s"
+                            repeatCount="indefinite"
+                          />
+                          <animate
+                            attributeName="opacity"
+                            values="0.7;0.3;0.7"
+                            dur="1.5s"
+                            repeatCount="indefinite"
+                          />
+                        </circle>
+                        <circle
+                          cx={point.x}
+                          cy={point.y}
+                          r="6"
+                          fill="none"
+                          stroke="#3B82F6"
+                          strokeWidth="1"
+                          opacity="0.8"
+                        >
+                          <animate
+                            attributeName="r"
+                            values="6;9;6"
+                            dur="1s"
+                            repeatCount="indefinite"
+                          />
+                        </circle>
+                      </>
                     )}
                   </g>
                 );
