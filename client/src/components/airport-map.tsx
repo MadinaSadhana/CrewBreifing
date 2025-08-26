@@ -27,43 +27,36 @@ export default function AirportMap() {
   const [filterType, setFilterType] = useState<string>("all");
   const routePoints: RoutePoint[] = [
     // Current location
-    { id: 'current', name: 'You Are Here', type: 'current', x: 100, y: 95, icon: MapPin, details: 'Terminal 2 Main Concourse', walkTime: '0 min', status: 'Current Location' },
+    { id: 'current', name: 'You Are Here', type: 'current', x: 50, y: 50, icon: MapPin, details: 'Terminal 2 Main Concourse', walkTime: '0 min', status: 'Current Location' },
     
-    // Gates - Concourse A
-    { id: 'gate-a1', name: 'Gate A1', type: 'gate', x: 35, y: 45, icon: Plane, details: 'Southwest 1205 to Phoenix', walkTime: '6 min', status: 'On Time', hours: 'Active' },
-    { id: 'gate-a5', name: 'Gate A5', type: 'gate', x: 50, y: 45, icon: Plane, details: 'JetBlue 891 to Boston', walkTime: '7 min', status: 'Boarding', hours: 'Active' },
-    { id: 'gate-a8', name: 'Gate A8', type: 'gate', x: 65, y: 45, icon: Plane, details: 'Alaska 423 to Seattle', walkTime: '8 min', status: 'Delayed', hours: 'Active' },
-    { id: 'gate-a12', name: 'Gate A12', type: 'gate', x: 85, y: 45, icon: Plane, details: 'Delta 892 to Atlanta', walkTime: '9 min', status: 'On Time', hours: 'Active' },
+    // Gates
+    { id: 'gate-b8', name: 'Gate B8', type: 'gate', x: 120, y: 30, icon: Plane, details: 'Your Departure Gate - AA 1847', walkTime: '5 min', status: 'Boarding 2:45 PM', hours: 'Active' },
+    { id: 'gate-b10', name: 'Gate B10', type: 'gate', x: 130, y: 35, icon: Plane, details: 'United 542 to Chicago', walkTime: '6 min', status: 'Delayed', hours: 'Active' },
+    { id: 'gate-b6', name: 'Gate B6', type: 'gate', x: 110, y: 25, icon: Plane, details: 'Southwest 1205 to Phoenix', walkTime: '4 min', status: 'On Time', hours: 'Active' },
+    { id: 'gate-a12', name: 'Gate A12', type: 'gate', x: 140, y: 45, icon: Plane, details: 'Delta 892 to Atlanta', walkTime: '8 min', status: 'Boarding', hours: 'Active' },
     
-    // Gates - Concourse B (Your Gate)
-    { id: 'gate-b2', name: 'Gate B2', type: 'gate', x: 115, y: 45, icon: Plane, details: 'United 542 to Chicago', walkTime: '4 min', status: 'Delayed', hours: 'Active' },
-    { id: 'gate-b6', name: 'Gate B6', type: 'gate', x: 135, y: 45, icon: Plane, details: 'Spirit 772 to Las Vegas', walkTime: '3 min', status: 'On Time', hours: 'Active' },
-    { id: 'gate-b8', name: 'Gate B8', type: 'gate', x: 150, y: 45, icon: Plane, details: 'Your Departure Gate - AA 1847', walkTime: '2 min', status: 'Boarding 2:45 PM', hours: 'Active' },
-    { id: 'gate-b12', name: 'Gate B12', type: 'gate', x: 165, y: 45, icon: Plane, details: 'American 234 to Miami', walkTime: '4 min', status: 'On Time', hours: 'Active' },
-    
-    // Dining in Food Court
-    { id: 'starbucks', name: 'Starbucks', type: 'dining', x: 85, y: 95, icon: Coffee, details: 'Coffee & Pastries', walkTime: '1 min', status: 'Open', hours: '5:00 AM - 11:00 PM', rating: 4.2 },
-    { id: 'panda-express', name: 'Panda Express', type: 'dining', x: 95, y: 95, icon: Coffee, details: 'Asian Fast Food', walkTime: '1 min', status: 'Open', hours: '7:00 AM - 9:00 PM', rating: 3.8 },
-    { id: 'shake-shack', name: 'Shake Shack', type: 'dining', x: 105, y: 95, icon: Coffee, details: 'Burgers & Shakes', walkTime: '1 min', status: 'Open', hours: '8:00 AM - 10:00 PM', rating: 4.3 },
-    { id: 'wolfgang-puck', name: 'Wolfgang Puck', type: 'dining', x: 115, y: 95, icon: Coffee, details: 'Fine Dining Restaurant', walkTime: '2 min', status: 'Open', hours: '11:00 AM - 9:00 PM', rating: 4.6 },
+    // Dining
+    { id: 'starbucks', name: 'Starbucks', type: 'dining', x: 80, y: 35, icon: Coffee, details: 'Coffee & Pastries', walkTime: '3 min', status: 'Open', hours: '5:00 AM - 11:00 PM', rating: 4.2 },
+    { id: 'food-court', name: 'Food Court', type: 'dining', x: 90, y: 65, icon: Coffee, details: 'Multiple Restaurant Options', walkTime: '4 min', status: 'Open', hours: '6:00 AM - 10:00 PM', rating: 4.0 },
+    { id: 'wolfgang-puck', name: 'Wolfgang Puck', type: 'dining', x: 70, y: 70, icon: Coffee, details: 'Fine Dining Restaurant', walkTime: '5 min', status: 'Open', hours: '11:00 AM - 9:00 PM', rating: 4.6 },
+    { id: 'panda-express', name: 'Panda Express', type: 'dining', x: 95, y: 45, icon: Coffee, details: 'Asian Fast Food', walkTime: '4 min', status: 'Open', hours: '7:00 AM - 9:00 PM', rating: 3.8 },
+    { id: 'shake-shack', name: 'Shake Shack', type: 'dining', x: 75, y: 55, icon: Coffee, details: 'Burgers & Shakes', walkTime: '3 min', status: 'Open', hours: '8:00 AM - 10:00 PM', rating: 4.3 },
     
     // Shopping
-    { id: 'duty-free-a', name: 'Duty Free Shop', type: 'shopping', x: 55, y: 60, icon: ShoppingBag, details: 'Tax-free Shopping - Concourse A', walkTime: '6 min', status: 'Open', hours: '24 Hours', rating: 4.1 },
-    { id: 'duty-free-b', name: 'Duty Free Shop', type: 'shopping', x: 145, y: 60, icon: ShoppingBag, details: 'Tax-free Shopping - Concourse B', walkTime: '3 min', status: 'Open', hours: '24 Hours', rating: 4.1 },
-    { id: 'newsstand', name: 'Hudson News', type: 'shopping', x: 90, y: 110, icon: ShoppingBag, details: 'Books, Magazines & Snacks', walkTime: '2 min', status: 'Open', hours: '5:30 AM - 11:30 PM', rating: 3.7 },
-    { id: 'electronics', name: 'Best Buy Express', type: 'shopping', x: 110, y: 110, icon: ShoppingBag, details: 'Electronics & Accessories', walkTime: '2 min', status: 'Open', hours: '7:00 AM - 10:00 PM', rating: 4.0 },
+    { id: 'duty-free', name: 'Duty Free', type: 'shopping', x: 60, y: 40, icon: ShoppingBag, details: 'Tax-free Shopping', walkTime: '2 min', status: 'Open', hours: '24 Hours', rating: 4.1 },
+    { id: 'gift-shop', name: 'LAX Gift Shop', type: 'shopping', x: 100, y: 80, icon: ShoppingBag, details: 'Souvenirs & Travel Essentials', walkTime: '6 min', status: 'Open', hours: '6:00 AM - 11:00 PM', rating: 3.9 },
+    { id: 'newsstand', name: 'Hudson News', type: 'shopping', x: 65, y: 55, icon: ShoppingBag, details: 'Books, Magazines & Snacks', walkTime: '2 min', status: 'Open', hours: '5:30 AM - 11:30 PM', rating: 3.7 },
+    { id: 'electronics', name: 'Best Buy Express', type: 'shopping', x: 105, y: 40, icon: ShoppingBag, details: 'Electronics & Accessories', walkTime: '5 min', status: 'Open', hours: '7:00 AM - 10:00 PM', rating: 4.0 },
     
-    // Restrooms
-    { id: 'restroom-a', name: 'Restrooms', type: 'restroom', x: 33, y: 105, icon: Accessibility, details: 'Concourse A Restrooms', walkTime: '8 min', status: 'Available', hours: '24 Hours' },
-    { id: 'restroom-b', name: 'Restrooms', type: 'restroom', x: 167, y: 105, icon: Accessibility, details: 'Concourse B Restrooms', walkTime: '4 min', status: 'Available', hours: '24 Hours' },
-    { id: 'restroom-main', name: 'Family Restroom', type: 'restroom', x: 100, y: 110, icon: Accessibility, details: 'Main Terminal Family Facilities', walkTime: '2 min', status: 'Available', hours: '24 Hours' },
-    
-    // Services
-    { id: 'wifi-lounge', name: 'WiFi Lounge', type: 'service', x: 70, y: 95, icon: Wifi, details: 'Free WiFi & Device Charging', walkTime: '3 min', status: 'Open', hours: '24 Hours' },
-    { id: 'security-a', name: 'Security Checkpoint A', type: 'service', x: 52, y: 125, icon: ShieldCheck, details: 'TSA Security - Concourse A', walkTime: '8 min', status: 'Open', hours: '24 Hours' },
-    { id: 'security-b', name: 'Security Checkpoint B', type: 'service', x: 147, y: 125, icon: ShieldCheck, details: 'TSA Security - Concourse B', walkTime: '5 min', status: 'Open', hours: '24 Hours' },
-    { id: 'information', name: 'Information Desk', type: 'service', x: 100, y: 115, icon: MapPin, details: 'Airport Information & Assistance', walkTime: '3 min', status: 'Open', hours: '6:00 AM - 12:00 AM' },
-    { id: 'ground-transport', name: 'Ground Transport', type: 'service', x: 100, y: 135, icon: Car, details: 'Taxis, Rideshare & Shuttles', walkTime: '8 min', status: 'Available', hours: '24 Hours' },
+    // Restrooms & Services
+    { id: 'restroom-1', name: 'Restrooms', type: 'restroom', x: 40, y: 45, icon: Accessibility, details: 'Near Security Checkpoint', walkTime: '1 min', status: 'Available', hours: '24 Hours' },
+    { id: 'restroom-2', name: 'Restrooms', type: 'restroom', x: 110, y: 55, icon: Accessibility, details: 'Near Gate Area', walkTime: '4 min', status: 'Available', hours: '24 Hours' },
+    { id: 'restroom-3', name: 'Family Restroom', type: 'restroom', x: 85, y: 75, icon: Accessibility, details: 'Family & Accessible Facilities', walkTime: '5 min', status: 'Available', hours: '24 Hours' },
+    { id: 'wifi-lounge', name: 'WiFi Lounge', type: 'service', x: 85, y: 50, icon: Wifi, details: 'Free WiFi & Device Charging', walkTime: '3 min', status: 'Open', hours: '24 Hours' },
+    { id: 'security', name: 'Security Exit', type: 'service', x: 30, y: 50, icon: ShieldCheck, details: 'TSA Security Checkpoint Exit', walkTime: '2 min', status: 'Open', hours: '24 Hours' },
+    { id: 'ground-transport', name: 'Ground Transport', type: 'service', x: 20, y: 70, icon: Car, details: 'Taxis, Rideshare & Shuttles', walkTime: '8 min', status: 'Available', hours: '24 Hours' },
+    { id: 'baggage-claim', name: 'Baggage Claim', type: 'service', x: 25, y: 35, icon: ShieldCheck, details: 'Terminal 2 Baggage Claim', walkTime: '7 min', status: 'Available', hours: '24 Hours' },
+    { id: 'information', name: 'Information Desk', type: 'service', x: 55, y: 60, icon: MapPin, details: 'Airport Information & Assistance', walkTime: '2 min', status: 'Open', hours: '6:00 AM - 12:00 AM' },
   ];
 
   const filteredPoints = routePoints.filter(point => {
@@ -74,9 +67,10 @@ export default function AirportMap() {
   });
 
   const routePaths: RoutePath[] = [
-    { from: 'current', to: 'gate-b8', distance: '2 min' },
-    { from: 'current', to: 'starbucks', distance: '1 min' },
-    { from: 'current', to: 'restroom-main', distance: '2 min' },
+    { from: 'current', to: 'gate-b8', distance: '5 min' },
+    { from: 'current', to: 'starbucks', distance: '3 min' },
+    { from: 'current', to: 'duty-free', distance: '2 min' },
+    { from: 'current', to: 'restroom-1', distance: '1 min' },
     { from: 'current', to: 'wifi-lounge', distance: '3 min' },
     ...(selectedPoint ? [{ from: 'current', to: selectedPoint.id, distance: selectedPoint.walkTime }] : []),
   ];
@@ -153,49 +147,17 @@ export default function AirportMap() {
         {/* Map Container */}
         <div className="flex-1 p-4">
           <div className="relative bg-gradient-to-br from-blue-50 to-gray-50 rounded-lg border border-gray-200 overflow-hidden" style={{ height: '320px' }}>
-            <svg className="absolute inset-0 w-full h-full" viewBox="0 0 200 150">
+            <svg className="absolute inset-0 w-full h-full" viewBox="0 0 150 100">
               {/* Background grid */}
               <defs>
-                <pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse">
-                  <path d="M 8 0 L 0 0 0 8" fill="none" stroke="#E5E7EB" strokeWidth="0.3" opacity="0.4"/>
+                <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+                  <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#E5E7EB" strokeWidth="0.5" opacity="0.3"/>
                 </pattern>
               </defs>
               <rect width="100%" height="100%" fill="url(#grid)" />
               
-              {/* Terminal Building Structure */}
-              <rect x="20" y="30" width="160" height="90" fill="#F3F4F6" stroke="#9CA3AF" strokeWidth="1" rx="3" />
-              
-              {/* Concourse Areas */}
-              <rect x="25" y="35" width="75" height="35" fill="#E5E7EB" stroke="#6B7280" strokeWidth="0.5" rx="2" />
-              <text x="62" y="55" textAnchor="middle" className="text-xs fill-gray-600" style={{ fontSize: '4px' }}>Concourse A</text>
-              
-              <rect x="105" y="35" width="70" height="35" fill="#E5E7EB" stroke="#6B7280" strokeWidth="0.5" rx="2" />
-              <text x="140" y="55" textAnchor="middle" className="text-xs fill-gray-600" style={{ fontSize: '4px' }}>Concourse B</text>
-              
-              <rect x="25" y="80" width="150" height="35" fill="#E5E7EB" stroke="#6B7280" strokeWidth="0.5" rx="2" />
-              <text x="100" y="100" textAnchor="middle" className="text-xs fill-gray-600" style={{ fontSize: '4px' }}>Main Terminal</text>
-              
-              {/* Walkways */}
-              <path d="M 62 70 L 140 70" stroke="#D1D5DB" strokeWidth="3" />
-              <path d="M 62 75 L 140 75" stroke="#D1D5DB" strokeWidth="1" strokeDasharray="2,1" />
-              
-              <path d="M 100 80 L 100 120" stroke="#D1D5DB" strokeWidth="3" />
-              <path d="M 105 80 L 105 120" stroke="#D1D5DB" strokeWidth="1" strokeDasharray="2,1" />
-              
-              {/* Security Areas */}
-              <rect x="40" y="120" width="25" height="8" fill="#FEF3C7" stroke="#F59E0B" strokeWidth="0.5" rx="1" />
-              <text x="52" y="125" textAnchor="middle" className="text-xs fill-amber-700" style={{ fontSize: '3px' }}>Security</text>
-              
-              <rect x="135" y="120" width="25" height="8" fill="#FEF3C7" stroke="#F59E0B" strokeWidth="0.5" rx="1" />
-              <text x="147" y="125" textAnchor="middle" className="text-xs fill-amber-700" style={{ fontSize: '3px' }}>Security</text>
-              
-              {/* Restroom Areas */}
-              <rect x="30" y="105" width="8" height="8" fill="#DBEAFE" stroke="#3B82F6" strokeWidth="0.5" rx="1" />
-              <rect x="162" y="105" width="8" height="8" fill="#DBEAFE" stroke="#3B82F6" strokeWidth="0.5" rx="1" />
-              
-              {/* Food Court Areas */}
-              <rect x="80" y="90" width="40" height="15" fill="#DCFCE7" stroke="#16A34A" strokeWidth="0.5" rx="1" />
-              <text x="100" y="99" textAnchor="middle" className="text-xs fill-green-700" style={{ fontSize: '3px' }}>Food Court</text>
+              {/* Terminal outline */}
+              <rect x="15" y="20" width="120" height="60" fill="none" stroke="#6B7280" strokeWidth="2" strokeDasharray="5,5" opacity="0.4" rx="5" />
               
               {/* Route paths */}
               {routePaths.map((path, index) => {
@@ -237,7 +199,7 @@ export default function AirportMap() {
                     <circle
                       cx={point.x}
                       cy={point.y}
-                      r={point.type === 'current' ? "4" : isSelected ? "3.5" : "2.5"}
+                      r={point.type === 'current' ? "5" : isSelected ? "4" : "3"}
                       className={`${getPointColor(point.type)} ${getPointBorderColor(point.type)} stroke-2 hover:opacity-75 transition-all`}
                       style={{ filter: isSelected ? 'drop-shadow(0 2px 4px rgba(0,0,0,0.2))' : 'none' }}
                     />
@@ -245,10 +207,10 @@ export default function AirportMap() {
                     {/* Point labels */}
                     <text
                       x={point.x}
-                      y={point.y - (point.type === 'current' ? 8 : 6)}
+                      y={point.y - (point.type === 'current' ? 10 : 8)}
                       textAnchor="middle"
                       className={`text-xs font-medium ${isSelected ? 'fill-blue-700' : 'fill-gray-700'}`}
-                      style={{ fontSize: '3px' }}
+                      style={{ fontSize: '4px' }}
                     >
                       {point.name}
                     </text>
@@ -258,15 +220,15 @@ export default function AirportMap() {
                       <circle
                         cx={point.x}
                         cy={point.y}
-                        r="6"
+                        r="7"
                         fill="none"
                         stroke="#EF4444"
-                        strokeWidth="1.5"
-                        opacity="0.6"
+                        strokeWidth="1"
+                        opacity="0.5"
                       >
                         <animate
                           attributeName="r"
-                          values="6;8;6"
+                          values="7;9;7"
                           dur="2s"
                           repeatCount="indefinite"
                         />
@@ -278,15 +240,15 @@ export default function AirportMap() {
                       <circle
                         cx={point.x}
                         cy={point.y}
-                        r="5"
+                        r="6"
                         fill="none"
                         stroke="#3B82F6"
-                        strokeWidth="1.5"
-                        opacity="0.7"
+                        strokeWidth="2"
+                        opacity="0.6"
                       >
                         <animate
                           attributeName="r"
-                          values="5;7;5"
+                          values="6;8;6"
                           dur="1.5s"
                           repeatCount="indefinite"
                         />
@@ -422,7 +384,7 @@ export default function AirportMap() {
                 <Plane className="w-4 h-4 mr-2" />
                 <span>Your Gate (B8)</span>
               </div>
-              <span className="text-blue-600 font-medium">2 min walk</span>
+              <span className="text-blue-600 font-medium">5 min walk</span>
             </button>
             <button 
               className="w-full flex justify-between items-center text-left hover:bg-green-100 p-2 rounded transition-colors"
@@ -433,18 +395,18 @@ export default function AirportMap() {
                 <Coffee className="w-4 h-4 mr-2" />
                 <span>Nearest Coffee (Starbucks)</span>
               </div>
-              <span className="text-green-600 font-medium">1 min walk</span>
+              <span className="text-green-600 font-medium">3 min walk</span>
             </button>
             <button 
               className="w-full flex justify-between items-center text-left hover:bg-orange-100 p-2 rounded transition-colors"
-              onClick={() => setSelectedPoint(routePoints.find(p => p.id === 'restroom-main') || null)}
+              onClick={() => setSelectedPoint(routePoints.find(p => p.id === 'restroom-1') || null)}
               data-testid="quick-restroom-button"
             >
               <div className="flex items-center text-orange-800">
                 <Accessibility className="w-4 h-4 mr-2" />
                 <span>Nearest Restroom</span>
               </div>
-              <span className="text-orange-600 font-medium">2 min walk</span>
+              <span className="text-orange-600 font-medium">1 min walk</span>
             </button>
           </div>
         </div>
