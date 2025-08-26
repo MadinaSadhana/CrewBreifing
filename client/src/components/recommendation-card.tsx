@@ -1,4 +1,6 @@
-import { Coffee, Armchair, Star, ChevronRight } from "lucide-react";
+import { Coffee, Armchair, Star, ChevronRight, ShoppingCart } from "lucide-react";
+import { useState } from "react";
+import { useToast } from "@/hooks/use-toast";
 import type { Recommendation } from "@shared/schema";
 
 interface RecommendationCardProps {
@@ -6,6 +8,8 @@ interface RecommendationCardProps {
 }
 
 export default function RecommendationCard({ recommendation }: RecommendationCardProps) {
+  const [isOrdering, setIsOrdering] = useState(false);
+  const { toast } = useToast();
   const getIcon = (type: string) => {
     switch (type) {
       case "food":
@@ -26,6 +30,22 @@ export default function RecommendationCard({ recommendation }: RecommendationCar
       default:
         return "bg-gray-100";
     }
+  };
+
+  const handleOrder = async () => {
+    if (recommendation.type !== "food") return;
+    
+    setIsOrdering(true);
+    
+    // Simulate order processing
+    setTimeout(() => {
+      setIsOrdering(false);
+      toast({
+        title: "Order Placed Successfully! 🎉",
+        description: `Your order from ${recommendation.name} has been confirmed. Estimated pickup time: 15-20 minutes.`,
+        duration: 5000,
+      });
+    }, 1500);
   };
 
   return (
@@ -84,9 +104,38 @@ export default function RecommendationCard({ recommendation }: RecommendationCar
             )}
           </div>
         </div>
-        <button className="text-primary-600 text-sm font-medium" data-testid="button-view-details">
-          <ChevronRight className="w-4 h-4" />
-        </button>
+        <div className="flex flex-col space-y-2">
+          {recommendation.type === "food" ? (
+            <button 
+              onClick={handleOrder}
+              disabled={isOrdering}
+              className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                isOrdering 
+                  ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+                  : "bg-primary-600 text-white hover:bg-primary-700"
+              }`}
+              data-testid="button-order-food"
+            >
+              <div className="flex items-center justify-center">
+                {isOrdering ? (
+                  <>
+                    <div className="animate-spin rounded-full h-3 w-3 border-b-2 border-gray-400 mr-2"></div>
+                    Ordering...
+                  </>
+                ) : (
+                  <>
+                    <ShoppingCart className="w-3 h-3 mr-1" />
+                    Order Now
+                  </>
+                )}
+              </div>
+            </button>
+          ) : (
+            <button className="text-primary-600 text-sm font-medium" data-testid="button-view-details">
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );
