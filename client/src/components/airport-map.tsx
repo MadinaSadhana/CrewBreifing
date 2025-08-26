@@ -152,12 +152,24 @@ export default function AirportMap() {
       <div className="flex">
         {/* Map Container */}
         <div className="flex-1 p-4">
-          <div className="relative bg-gradient-to-br from-blue-50 to-gray-50 rounded-lg border border-gray-200 overflow-hidden" style={{ height: '320px' }}>
+          <div className="relative rounded-lg border border-gray-200 overflow-hidden" style={{ height: '320px' }}>
+            {/* Airport Background Image */}
+            <div 
+              className="absolute inset-0 bg-cover bg-center"
+              style={{
+                backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2387CEEB;stop-opacity:1' /%3E%3Cstop offset='70%25' style='stop-color:%23E0F6FF;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23F0F8FF;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='300' fill='url(%23sky)'/%3E%3C!-- Runway --%3E%3Crect x='50' y='250' width='300' height='40' fill='%23708090' opacity='0.3'/%3E%3Crect x='60' y='254' width='280' height='2' fill='%23FFFFFF' opacity='0.4'/%3E%3Crect x='60' y='284' width='280' height='2' fill='%23FFFFFF' opacity='0.4'/%3E%3C!-- Aircraft silhouettes --%3E%3Cg opacity='0.15'%3E%3Cellipse cx='120' cy='230' rx='25' ry='8' fill='%23696969'/%3E%3Crect x='108' y='226' width='24' height='8' fill='%23696969'/%3E%3Cellipse cx='280' cy='240' rx='20' ry='6' fill='%23696969'/%3E%3Crect x='270' y='237' width='20' height='6' fill='%23696969'/%3E%3C/g%3E%3C!-- Clouds --%3E%3Cg opacity='0.1'%3E%3Cellipse cx='80' cy='60' rx='30' ry='15' fill='%23FFFFFF'/%3E%3Cellipse cx='100' cy='50' rx='25' ry='12' fill='%23FFFFFF'/%3E%3Cellipse cx='300' cy='80' rx='35' ry='18' fill='%23FFFFFF'/%3E%3Cellipse cx='320' cy='70' rx='28' ry='14' fill='%23FFFFFF'/%3E%3C/g%3E%3C/svg%3E")`,
+                opacity: '0.3'
+              }}
+            ></div>
+            
+            {/* Semi-transparent overlay for content readability */}
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-50/80 to-gray-50/80"></div>
+            
             <svg className="absolute inset-0 w-full h-full" viewBox="0 0 200 150">
               {/* Background grid */}
               <defs>
                 <pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse">
-                  <path d="M 8 0 L 0 0 0 8" fill="none" stroke="#E5E7EB" strokeWidth="0.3" opacity="0.4"/>
+                  <path d="M 8 0 L 0 0 0 8" fill="none" stroke="#E5E7EB" strokeWidth="0.3" opacity="0.2"/>
                 </pattern>
               </defs>
               <rect width="100%" height="100%" fill="url(#grid)" />
