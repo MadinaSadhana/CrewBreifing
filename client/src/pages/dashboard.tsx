@@ -76,7 +76,9 @@ export default function Dashboard() {
                 </h3>
                 <div className="space-y-3">
                   {recommendations
+                    .filter(rec => rec.type === "food")
                     .sort((a, b) => (b.isFavorite ? 1 : 0) - (a.isFavorite ? 1 : 0))
+                    .slice(0, 3)
                     .map((rec) => (
                       <RecommendationCard key={rec.id} recommendation={rec} />
                     ))}
