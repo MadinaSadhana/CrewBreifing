@@ -9,6 +9,7 @@ import TrafficCard from "@/components/traffic-card";
 import RecommendationCard from "@/components/recommendation-card";
 import QuickActions from "@/components/quick-actions";
 import BottomActionBar from "@/components/bottom-action-bar";
+import AirportMap from "@/components/airport-map";
 import { useNotifications } from "@/contexts/NotificationContext";
 import type { User, Flight, Weather, Traffic, Recommendation } from "@shared/schema";
 
@@ -181,7 +182,12 @@ export default function Dashboard() {
         )}
 
         {activeTab === "airport" && recommendations && (
-          <div className="p-4">
+          <div className="p-4 space-y-6">
+            <h3 className="font-semibold text-gray-900 mb-4">Airport Information</h3>
+            
+            {/* Airport Map */}
+            <AirportMap />
+            
             <h3 className="font-semibold text-gray-900 mb-3">Airport Services</h3>
             {/* Favorites Section */}
             {recommendations.filter(rec => (rec.type === "lounge" || rec.type === "service") && rec.isFavorite).length > 0 && (
