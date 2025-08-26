@@ -213,6 +213,92 @@ export class MemStorage implements IStorage {
       isFavorite: false,
       userId: sampleUser.id
     });
+
+    await this.createRecommendation({
+      name: "The Private Suite",
+      type: "service",
+      description: "Luxury private terminal experience with dedicated security and customs",
+      rating: "5.0",
+      status: "Available",
+      location: "Private terminal entrance",
+      isFavorite: true,
+      userId: sampleUser.id
+    });
+
+    await this.createRecommendation({
+      name: "Delta Sky Club",
+      type: "lounge",
+      description: "Terminal 3 - Premium lounge with city views",
+      status: "Open Now",
+      location: "Terminal 3, Level 2",
+      rating: "4.3",
+      isFavorite: false,
+      userId: sampleUser.id
+    });
+
+    await this.createRecommendation({
+      name: "XpresSpa",
+      type: "service",
+      description: "Spa services, massages, and wellness treatments",
+      rating: "4.1",
+      status: "Open Now",
+      location: "Terminal 1 & 4",
+      isFavorite: false,
+      userId: sampleUser.id
+    });
+
+    await this.createRecommendation({
+      name: "FlyAway Bus Service",
+      type: "service",
+      description: "Ground transportation to Union Station and Van Nuys",
+      rating: "4.0",
+      status: "Running",
+      location: "Lower level arrivals",
+      isFavorite: false,
+      userId: sampleUser.id
+    });
+
+    await this.createRecommendation({
+      name: "Priority Pass Lounge",
+      type: "lounge",
+      description: "Multiple locations - Access with Priority Pass membership",
+      status: "Open Now",
+      location: "Various terminals",
+      rating: "4.2",
+      isFavorite: true,
+      userId: sampleUser.id
+    });
+
+    await this.createRecommendation({
+      name: "Crew Rest Facility",
+      type: "service",
+      description: "Dedicated crew rest area with quiet zones and refreshments",
+      status: "24/7 Access",
+      location: "Terminal 4, Staff Area",
+      isFavorite: true,
+      userId: sampleUser.id
+    });
+
+    await this.createRecommendation({
+      name: "LAX WiFi & Charging Stations",
+      type: "service",
+      description: "Free high-speed WiFi and device charging throughout terminals",
+      status: "Available",
+      location: "All terminals",
+      rating: "4.4",
+      isFavorite: false,
+      userId: sampleUser.id
+    });
+
+    await this.createRecommendation({
+      name: "Airport Medical Center",
+      type: "service",
+      description: "24-hour medical services and pharmacy",
+      status: "Open 24/7",
+      location: "Terminal 1, Level 1",
+      isFavorite: false,
+      userId: sampleUser.id
+    });
   }
 
   async getUser(id: string): Promise<User | undefined> {

@@ -142,9 +142,29 @@ export default function Dashboard() {
         {activeTab === "airport" && recommendations && (
           <div className="p-4">
             <h3 className="font-semibold text-gray-900 mb-3">Airport Services</h3>
+            {/* Favorites Section */}
+            {recommendations.filter(rec => (rec.type === "lounge" || rec.type === "service") && rec.isFavorite).length > 0 && (
+              <div className="mb-6">
+                <h4 className="text-sm font-medium text-yellow-700 mb-3 flex items-center">
+                  <Star className="w-4 h-4 fill-current mr-1" />
+                  Your Favorites
+                </h4>
+                <div className="space-y-3">
+                  {recommendations
+                    .filter(rec => (rec.type === "lounge" || rec.type === "service") && rec.isFavorite)
+                    .map((rec) => (
+                      <RecommendationCard key={rec.id} recommendation={rec} />
+                    ))
+                  }
+                </div>
+              </div>
+            )}
+            
+            {/* All Services */}
             <div className="space-y-3">
+              <h4 className="text-sm font-medium text-gray-700 mb-3">All Services</h4>
               {recommendations
-                .filter(rec => rec.type === "lounge" || rec.type === "service")
+                .filter(rec => (rec.type === "lounge" || rec.type === "service") && !rec.isFavorite)
                 .map((rec) => (
                   <RecommendationCard key={rec.id} recommendation={rec} />
                 ))
