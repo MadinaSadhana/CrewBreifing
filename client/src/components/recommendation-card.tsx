@@ -72,15 +72,20 @@ export default function RecommendationCard({ recommendation }: RecommendationCar
   };
 
   return (
-    <div className="bg-white rounded-lg p-4 shadow-sm border border-gray-100" data-testid={`recommendation-${recommendation.id}`}>
+    <div className={`bg-white rounded-lg p-4 shadow-sm border ${recommendation.isFavorite ? 'border-yellow-300 bg-yellow-50' : 'border-gray-100'}`} data-testid={`recommendation-${recommendation.id}`}>
       <div className="flex items-start space-x-3">
         <div className={`w-12 h-12 ${getIconBgColor(recommendation.type)} rounded-lg flex items-center justify-center`}>
           {getIcon(recommendation.type)}
         </div>
         <div className="flex-1">
-          <h4 className="font-medium text-gray-900" data-testid="recommendation-name">
-            {recommendation.name}
-          </h4>
+          <div className="flex items-center">
+            <h4 className="font-medium text-gray-900" data-testid="recommendation-name">
+              {recommendation.name}
+            </h4>
+            {recommendation.isFavorite && (
+              <Star className="w-4 h-4 text-yellow-500 fill-current ml-2" data-testid="favorite-star" />
+            )}
+          </div>
           <p className="text-sm text-gray-600" data-testid="recommendation-description">
             {recommendation.description}
           </p>

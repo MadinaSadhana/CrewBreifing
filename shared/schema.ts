@@ -58,6 +58,7 @@ export const recommendations = pgTable("recommendations", {
   distance: text("distance"),
   status: text("status"), // 'open', 'closed'
   location: text("location"),
+  isFavorite: boolean("is_favorite").default(false),
   userId: varchar("user_id").references(() => users.id),
 });
 

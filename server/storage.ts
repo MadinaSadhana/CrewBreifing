@@ -110,6 +110,97 @@ export class MemStorage implements IStorage {
       description: "Quick coffee and pastries",
       rating: "4.2",
       distance: "0.3 mi",
+      isFavorite: true,
+      userId: sampleUser.id
+    });
+
+    await this.createRecommendation({
+      name: "Wolfgang Puck Express",
+      type: "food", 
+      description: "Gourmet sandwiches, salads, and California cuisine",
+      rating: "4.5",
+      distance: "0.2 mi",
+      isFavorite: true,
+      userId: sampleUser.id
+    });
+
+    await this.createRecommendation({
+      name: "LAX Burger",
+      type: "food",
+      description: "Classic American burgers and fries",
+      rating: "4.1",
+      distance: "0.4 mi",
+      isFavorite: false,
+      userId: sampleUser.id
+    });
+
+    await this.createRecommendation({
+      name: "Panda Express",
+      type: "food",
+      description: "Chinese-American fast food favorites",
+      rating: "3.9",
+      distance: "0.5 mi",
+      isFavorite: false,
+      userId: sampleUser.id
+    });
+
+    await this.createRecommendation({
+      name: "Shake Shack",
+      type: "food",
+      description: "Modern day roadside burger stand",
+      rating: "4.3",
+      distance: "0.6 mi",
+      isFavorite: false,
+      userId: sampleUser.id
+    });
+
+    await this.createRecommendation({
+      name: "Blue Bottle Coffee",
+      type: "food",
+      description: "Artisanal coffee and light bites",
+      rating: "4.4",
+      distance: "0.3 mi",
+      isFavorite: true,
+      userId: sampleUser.id
+    });
+
+    await this.createRecommendation({
+      name: "Urth Caffé",
+      type: "food",
+      description: "Organic coffee, teas, and healthy meals",
+      rating: "4.2",
+      distance: "0.7 mi",
+      isFavorite: false,
+      userId: sampleUser.id
+    });
+
+    await this.createRecommendation({
+      name: "Blaze Pizza",
+      type: "food",
+      description: "Fast-fire'd custom artisanal pizzas",
+      rating: "4.0",
+      distance: "0.8 mi",
+      isFavorite: false,
+      userId: sampleUser.id
+    });
+
+    await this.createRecommendation({
+      name: "Mendocino Farms",
+      type: "food",
+      description: "Farm-fresh sandwiches and salads",
+      rating: "4.6",
+      distance: "0.4 mi",
+      isFavorite: true,
+      userId: sampleUser.id
+    });
+
+    await this.createRecommendation({
+      name: "Lemonade",
+      type: "food",
+      description: "Fresh, seasonal marketplace cuisine",
+      rating: "4.3",
+      distance: "0.5 mi",
+      isFavorite: false,
       userId: sampleUser.id
     });
 
@@ -119,6 +210,7 @@ export class MemStorage implements IStorage {
       description: "Terminal 4, Level 2 - Lounge Access",
       status: "Open Now",
       location: "5 min walk from gate",
+      isFavorite: false,
       userId: sampleUser.id
     });
   }
@@ -212,6 +304,7 @@ export class MemStorage implements IStorage {
       distance: insertRecommendation.distance || null,
       status: insertRecommendation.status || null,
       location: insertRecommendation.location || null,
+      isFavorite: insertRecommendation.isFavorite || null,
     };
     this.recommendations.set(id, recommendation);
     return recommendation;

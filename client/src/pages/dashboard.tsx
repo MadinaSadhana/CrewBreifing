@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState, useEffect } from "react";
+import { Star } from "lucide-react";
 import Header from "@/components/header";
 import TabNavigation from "@/components/tab-navigation";
 import FlightScheduleCard from "@/components/flight-schedule-card";
@@ -74,9 +75,11 @@ export default function Dashboard() {
                   Recommended for You
                 </h3>
                 <div className="space-y-3">
-                  {recommendations.map((rec) => (
-                    <RecommendationCard key={rec.id} recommendation={rec} />
-                  ))}
+                  {recommendations
+                    .sort((a, b) => (b.isFavorite ? 1 : 0) - (a.isFavorite ? 1 : 0))
+                    .map((rec) => (
+                      <RecommendationCard key={rec.id} recommendation={rec} />
+                    ))}
                 </div>
               </div>
             )}
@@ -103,9 +106,29 @@ export default function Dashboard() {
         {activeTab === "food" && recommendations && (
           <div className="p-4">
             <h3 className="font-semibold text-gray-900 mb-3">Dining Options</h3>
+            {/* Favorites Section */}
+            {recommendations.filter(rec => rec.type === "food" && rec.isFavorite).length > 0 && (
+              <div className="mb-6">
+                <h4 className="text-sm font-medium text-yellow-700 mb-3 flex items-center">
+                  <Star className="w-4 h-4 fill-current mr-1" />
+                  Your Favorites
+                </h4>
+                <div className="space-y-3">
+                  {recommendations
+                    .filter(rec => rec.type === "food" && rec.isFavorite)
+                    .map((rec) => (
+                      <RecommendationCard key={rec.id} recommendation={rec} />
+                    ))
+                  }
+                </div>
+              </div>
+            )}
+            
+            {/* All Other Options */}
             <div className="space-y-3">
+              <h4 className="text-sm font-medium text-gray-700 mb-3">All Options</h4>
               {recommendations
-                .filter(rec => rec.type === "food")
+                .filter(rec => rec.type === "food" && !rec.isFavorite)
                 .map((rec) => (
                   <RecommendationCard key={rec.id} recommendation={rec} />
                 ))
