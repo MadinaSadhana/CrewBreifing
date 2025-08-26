@@ -6,7 +6,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get current user (for demo purposes, using first user)
   app.get("/api/user", async (req, res) => {
     try {
-      const user = await storage.getUserByUsername("sarah.mitchell");
+      const user = await storage.getUserByUsername("zoya.agarwal");
       if (!user) {
         return res.status(404).json({ message: "User not found" });
       }
@@ -19,7 +19,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get today's flight
   app.get("/api/flight", async (req, res) => {
     try {
-      const user = await storage.getUserByUsername("sarah.mitchell");
+      const user = await storage.getUserByUsername("zoya.agarwal");
       if (!user) {
         return res.status(404).json({ message: "User not found" });
       }
@@ -38,7 +38,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get weather data
   app.get("/api/weather", async (req, res) => {
     try {
-      const user = await storage.getUserByUsername("sarah.mitchell");
+      const user = await storage.getUserByUsername("zoya.agarwal");
       if (!user) {
         return res.status(404).json({ message: "User not found" });
       }
@@ -53,7 +53,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get traffic data
   app.get("/api/traffic", async (req, res) => {
     try {
-      const user = await storage.getUserByUsername("sarah.mitchell");
+      const user = await storage.getUserByUsername("zoya.agarwal");
       if (!user) {
         return res.status(404).json({ message: "User not found" });
       }
@@ -72,7 +72,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get recommendations
   app.get("/api/recommendations", async (req, res) => {
     try {
-      const user = await storage.getUserByUsername("sarah.mitchell");
+      const user = await storage.getUserByUsername("zoya.agarwal");
       if (!user) {
         return res.status(404).json({ message: "User not found" });
       }
