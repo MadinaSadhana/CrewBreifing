@@ -80,6 +80,16 @@ export class MemStorage implements IStorage {
       location: "Los Angeles, CA",
       temperature: "72°F",
       condition: "Sunny",
+      visibility: "10 mi",
+      wind: "5 mph W",
+      humidity: "45%",
+      pressure: "30.15 inHg",
+      dewPoint: "52°F",
+      uvIndex: "7 (High)",
+      cloudCover: "15%",
+      sunrise: "6:45 AM",
+      sunset: "7:22 PM",
+      feelsLike: "74°F",
       isDestination: false,
       userId: sampleUser.id
     });
@@ -91,6 +101,13 @@ export class MemStorage implements IStorage {
       visibility: "10 mi",
       wind: "8 mph NE",
       humidity: "65%",
+      pressure: "29.92 inHg",
+      dewPoint: "45°F",
+      uvIndex: "4 (Moderate)",
+      cloudCover: "40%",
+      sunrise: "7:15 AM",
+      sunset: "6:45 PM",
+      feelsLike: "55°F",
       isDestination: true,
       userId: sampleUser.id
     });
@@ -100,6 +117,14 @@ export class MemStorage implements IStorage {
       destination: "LAX Airport",
       duration: "32 min",
       status: "Light Traffic",
+      distance: "18.5 miles",
+      route: "I-405 S via Sepulveda Blvd",
+      incidents: "No major incidents",
+      alternativeRoute: "I-10 W to I-405 S",
+      alternativeDuration: "38 min",
+      publicTransitOption: "Metro Bus + FlyAway",
+      publicTransitDuration: "55 min",
+      estimatedCost: "$45-65 (Uber/Lyft)",
       userId: sampleUser.id
     });
 
@@ -351,6 +376,13 @@ export class MemStorage implements IStorage {
       visibility: insertWeather.visibility || null,
       wind: insertWeather.wind || null,
       humidity: insertWeather.humidity || null,
+      pressure: insertWeather.pressure || null,
+      dewPoint: insertWeather.dewPoint || null,
+      uvIndex: insertWeather.uvIndex || null,
+      cloudCover: insertWeather.cloudCover || null,
+      sunrise: insertWeather.sunrise || null,
+      sunset: insertWeather.sunset || null,
+      feelsLike: insertWeather.feelsLike || null,
       isDestination: insertWeather.isDestination || null,
     };
     this.weather.set(id, weather);
@@ -369,6 +401,14 @@ export class MemStorage implements IStorage {
       ...insertTraffic, 
       id,
       userId: insertTraffic.userId || null,
+      distance: insertTraffic.distance || null,
+      route: insertTraffic.route || null,
+      incidents: insertTraffic.incidents || null,
+      alternativeRoute: insertTraffic.alternativeRoute || null,
+      alternativeDuration: insertTraffic.alternativeDuration || null,
+      publicTransitOption: insertTraffic.publicTransitOption || null,
+      publicTransitDuration: insertTraffic.publicTransitDuration || null,
+      estimatedCost: insertTraffic.estimatedCost || null,
     };
     this.traffic.set(id, traffic);
     return traffic;

@@ -37,6 +37,13 @@ export const weatherData = pgTable("weather_data", {
   visibility: text("visibility"),
   wind: text("wind"),
   humidity: text("humidity"),
+  pressure: text("pressure"),
+  dewPoint: text("dew_point"),
+  uvIndex: text("uv_index"),
+  cloudCover: text("cloud_cover"),
+  sunrise: text("sunrise"),
+  sunset: text("sunset"),
+  feelsLike: text("feels_like"),
   isDestination: boolean("is_destination").default(false),
   userId: varchar("user_id").references(() => users.id),
 });
@@ -46,6 +53,14 @@ export const trafficData = pgTable("traffic_data", {
   destination: text("destination").notNull(),
   duration: text("duration").notNull(),
   status: text("status").notNull(),
+  distance: text("distance"),
+  route: text("route"),
+  incidents: text("incidents"),
+  alternativeRoute: text("alternative_route"),
+  alternativeDuration: text("alternative_duration"),
+  publicTransitOption: text("public_transit_option"),
+  publicTransitDuration: text("public_transit_duration"),
+  estimatedCost: text("estimated_cost"),
   userId: varchar("user_id").references(() => users.id),
 });
 

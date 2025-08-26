@@ -92,16 +92,54 @@ export default function Dashboard() {
 
         {activeTab === "weather" && destinationWeather && (
           <div className="p-4">
+            <h3 className="font-semibold text-gray-900 mb-4">Weather Briefing</h3>
             <div className="space-y-4">
-              {currentWeather && <WeatherCard weather={currentWeather} />}
-              <WeatherCard weather={destinationWeather} isDestination />
+              {currentWeather && (
+                <div>
+                  <h4 className="text-sm font-medium text-gray-700 mb-2">Departure Weather</h4>
+                  <WeatherCard weather={currentWeather} />
+                </div>
+              )}
+              <div>
+                <h4 className="text-sm font-medium text-gray-700 mb-2">Arrival Weather</h4>
+                <WeatherCard weather={destinationWeather} isDestination />
+              </div>
+              
+              {/* Weather summary for pilots */}
+              <div className="bg-blue-50 p-4 rounded-lg">
+                <h4 className="font-medium text-blue-900 mb-2">Flight Weather Summary</h4>
+                <div className="text-sm text-blue-800 space-y-1">
+                  <p>• Departure conditions: {currentWeather?.condition} at {currentWeather?.temperature}</p>
+                  <p>• Arrival conditions: {destinationWeather.condition} at {destinationWeather.temperature}</p>
+                  {destinationWeather.visibility && (
+                    <p>• Destination visibility: {destinationWeather.visibility}</p>
+                  )}
+                  {destinationWeather.wind && (
+                    <p>• Winds at destination: {destinationWeather.wind}</p>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
         )}
 
         {activeTab === "traffic" && trafficData && (
           <div className="p-4">
-            <TrafficCard traffic={trafficData} />
+            <h3 className="font-semibold text-gray-900 mb-4">Transportation Options</h3>
+            <div className="space-y-4">
+              <TrafficCard traffic={trafficData} />
+              
+              {/* Transportation tips for pilots */}
+              <div className="bg-green-50 p-4 rounded-lg">
+                <h4 className="font-medium text-green-900 mb-2">Transportation Tips</h4>
+                <div className="text-sm text-green-800 space-y-1">
+                  <p>• Allow extra time for security and check-in procedures</p>
+                  <p>• Consider traffic patterns during peak hours</p>
+                  <p>• Ride-sharing pickup locations may vary by terminal</p>
+                  <p>• Airport shuttles available from main terminals</p>
+                </div>
+              </div>
+            </div>
           </div>
         )}
 
