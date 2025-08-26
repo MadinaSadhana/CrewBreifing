@@ -1,4 +1,7 @@
 import { Bell, User } from "lucide-react";
+import { useState } from "react";
+import { useNotifications } from "@/contexts/NotificationContext";
+import NotificationPanel from "@/components/notification-panel";
 import type { User as UserType } from "@shared/schema";
 
 interface HeaderProps {
@@ -7,6 +10,9 @@ interface HeaderProps {
 }
 
 export default function Header({ user, currentTime }: HeaderProps) {
+  const [showNotifications, setShowNotifications] = useState(false);
+  const { unreadCount } = useNotifications();
+  
   const timeString = currentTime.toLocaleTimeString('en-US', { 
     hour: 'numeric', 
     minute: '2-digit',
@@ -36,13 +42,25 @@ export default function Header({ user, currentTime }: HeaderProps) {
             </p>
           </div>
         </div>
-        <button 
-          className="p-2 hover:bg-primary-600 rounded-lg transition-colors relative" 
-          data-testid="button-notifications"
-        >
-          <Bell className="text-lg w-5 h-5" />
-          <span className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full"></span>
-        </button>
+        <div className="relative">
+          <button 
+            className="p-2 hover:bg-primary-600 rounded-lg transition-colors relative" 
+            onClick={() => setShowNotifications(!showNotifications)}
+            data-testid="button-notifications"
+          >
+            <Bell className="text-lg w-5 h-5" />
+            {unreadCount > 0 && (
+              <span className="absolute top-1 right-1 min-w-[18px] h-[18px] bg-red-500 text-white text-xs rounded-full flex items-center justify-center font-medium">
+                {unreadCount > 99 ? '99+' : unreadCount}
+              </span>
+            )}
+          </button>
+          
+          <NotificationPanel 
+            isOpen={showNotifications} 
+            onClose={() => setShowNotifications(false)} 
+          />
+        </div>
       </div>
       
       <div className="text-center">

@@ -4,6 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { OrderProvider } from "@/contexts/OrderContext";
+import { NotificationProvider } from "@/contexts/NotificationContext";
 import Dashboard from "@/pages/dashboard";
 import Briefing from "@/pages/briefing";
 import Checklist from "@/pages/checklist";
@@ -29,12 +30,14 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <OrderProvider>
-        <TooltipProvider>
-          <Toaster />
-          <Router />
-        </TooltipProvider>
-      </OrderProvider>
+      <NotificationProvider>
+        <OrderProvider>
+          <TooltipProvider>
+            <Toaster />
+            <Router />
+          </TooltipProvider>
+        </OrderProvider>
+      </NotificationProvider>
     </QueryClientProvider>
   );
 }

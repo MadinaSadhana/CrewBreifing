@@ -2,6 +2,7 @@ import { Coffee, Armchair, Star, ChevronRight, ShoppingCart, CheckCircle, X } fr
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { useOrder } from "@/contexts/OrderContext";
+import { useNotifications } from "@/contexts/NotificationContext";
 import type { Recommendation } from "@shared/schema";
 
 interface RecommendationCardProps {
@@ -13,6 +14,7 @@ export default function RecommendationCard({ recommendation }: RecommendationCar
   const [isCancelling, setIsCancelling] = useState(false);
   const { addOrder, removeOrder, isOrdered: checkIsOrdered } = useOrder();
   const { toast } = useToast();
+  const { addNotification } = useNotifications();
   
   const isOrdered = checkIsOrdered(recommendation.id);
   const getIcon = (type: string) => {
@@ -46,10 +48,20 @@ export default function RecommendationCard({ recommendation }: RecommendationCar
     setTimeout(() => {
       setIsOrdering(false);
       addOrder(recommendation.id);
+      
+      const notificationTitle = "Order Placed Successfully!";
+      const notificationDescription = `Your order from ${recommendation.name} has been confirmed. Estimated pickup time: 15-20 minutes.`;
+      
       toast({
-        title: "Order Placed Successfully! 🎉",
-        description: `Your order from ${recommendation.name} has been confirmed. Estimated pickup time: 15-20 minutes.`,
+        title: notificationTitle + " 🎉",
+        description: notificationDescription,
         duration: 5000,
+      });
+      
+      addNotification({
+        title: notificationTitle,
+        description: notificationDescription,
+        type: 'success',
       });
     }, 1500);
   };
@@ -63,10 +75,20 @@ export default function RecommendationCard({ recommendation }: RecommendationCar
     setTimeout(() => {
       setIsCancelling(false);
       removeOrder(recommendation.id);
+      
+      const notificationTitle = "Order Cancelled";
+      const notificationDescription = `Your order from ${recommendation.name} has been cancelled successfully.`;
+      
       toast({
-        title: "Order Cancelled",
-        description: `Your order from ${recommendation.name} has been cancelled successfully.`,
+        title: notificationTitle,
+        description: notificationDescription,
         duration: 3000,
+      });
+      
+      addNotification({
+        title: notificationTitle,
+        description: notificationDescription,
+        type: 'info',
       });
     }, 1000);
   };
