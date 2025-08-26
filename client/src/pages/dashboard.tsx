@@ -45,34 +45,6 @@ export default function Dashboard() {
     return () => clearInterval(timer);
   }, []);
 
-  // Add sample notifications on first load
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      addNotification({
-        title: "Flight Check-in Available",
-        description: "Check-in is now open for AA 1847 to JFK. Check in now to secure your preferred seat.",
-        type: 'info',
-      });
-      
-      setTimeout(() => {
-        addNotification({
-          title: "Weather Update",
-          description: "Slight wind change at destination JFK. Updated arrival time remains on schedule.",
-          type: 'warning',
-        });
-      }, 3000);
-      
-      setTimeout(() => {
-        addNotification({
-          title: "Pre-flight Briefing",
-          description: "Your pre-flight briefing materials are ready for review in the Briefing tab.",
-          type: 'info',
-        });
-      }, 6000);
-    }, 2000);
-
-    return () => clearTimeout(timer);
-  }, [addNotification]);
 
   const currentWeather = weatherData?.find(w => !w.isDestination);
   const destinationWeather = weatherData?.find(w => w.isDestination);
