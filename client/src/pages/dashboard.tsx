@@ -59,7 +59,7 @@ export default function Dashboard() {
             <div className="px-4 mb-4">
               <div className="grid grid-cols-2 gap-4">
                 {currentWeather && <WeatherCard weather={currentWeather} />}
-                {trafficData && <TrafficCard traffic={trafficData} />}
+                {trafficData && <TrafficCard traffic={trafficData} isMinimal />}
               </div>
             </div>
 
