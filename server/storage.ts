@@ -55,7 +55,7 @@ export class MemStorage implements IStorage {
       password: "password123",
       name: "Capt. Sarah Mitchell",
       pilotId: "SM4429",
-      picture: "/attached_assets/indian-female-pilot-captain-zoya-agarwal_1756175401171.webp"
+      picture: null
     });
 
     // Create sample flight

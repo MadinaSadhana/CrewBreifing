@@ -2,6 +2,7 @@ import { Bell, User } from "lucide-react";
 import { useState } from "react";
 import { useNotifications } from "@/contexts/NotificationContext";
 import NotificationPanel from "@/components/notification-panel";
+import captainImage from "@assets/indian-female-pilot-captain-zoya-agarwal_1756175401171.webp";
 import type { User as UserType } from "@shared/schema";
 
 interface HeaderProps {
@@ -31,16 +32,12 @@ export default function Header({ user, currentTime }: HeaderProps) {
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center space-x-3">
           <div className="w-10 h-10 bg-primary-500 rounded-full flex items-center justify-center overflow-hidden">
-            {user?.picture ? (
-              <img 
-                src={user.picture} 
-                alt={user.name}
-                className="w-full h-full object-cover"
-                data-testid="user-picture"
-              />
-            ) : (
-              <User className="text-white w-5 h-5" data-testid="user-avatar" />
-            )}
+            <img 
+              src={captainImage} 
+              alt={user?.name || "Captain"}
+              className="w-full h-full object-cover"
+              data-testid="user-picture"
+            />
           </div>
           <div>
             <p className="font-semibold" data-testid="user-name">
